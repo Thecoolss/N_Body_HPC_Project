@@ -25,6 +25,10 @@
  *                          timings. Result line: backend=hybrid_waitdiag (or
  *                          hybrid_packed_waitdiag).
  */
+#ifndef NBODY_HYBRID_BACKEND
+#define NBODY_HYBRID_BACKEND "hybrid"
+#endif
+
 #include "config.h"
 #include "nbody.h"
 #include "report.h"
@@ -320,10 +324,14 @@ int main(int argc, char **argv)
 
     int exit_code = EXIT_SUCCESS;
     if (rank == 0) {
+        /* NBODY_HYBRID_BACKEND ("hybrid" or "hybrid_simd") plus the variant
+         * suffixes, e.g. hybrid_packed or hybrid_simd_waitdiag. */
+        char backend_name[64];
+        snprintf(backend_name, sizeof backend_name, "%s%s%s",
+                 NBODY_HYBRID_BACKEND, packed ? "_packed" : "",
+                 wait_diag ? "_waitdiag" : "");
         const RunReport run = {
-            .backend = packed ? (wait_diag ? "hybrid_packed_waitdiag"
-                                           : "hybrid_packed")
-                              : (wait_diag ? "hybrid_waitdiag" : "hybrid"),
+            .backend = backend_name,
             .mpi_ranks = ranks,
             .omp_threads = omp_get_max_threads(),
             .nodes = nodes,
