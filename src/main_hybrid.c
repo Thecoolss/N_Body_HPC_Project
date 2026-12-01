@@ -10,7 +10,20 @@
  * - Timings use MPI_Wtime and report the maximum over ranks.
  * - Only rank 0 prints the result line or writes --output.
  *
- * Communication variant measured: baseline (three Allgatherv calls, x/y/z).
+ * Two environment variables select experiment variants. Neither is set by
+ * default, so the default run is the baseline used for E3-E5.
+ *
+ *   NBODY_EXCHANGE=packed  pack each rank's x, y, z into one buffer and do a
+ *                          single MPI_Allgatherv instead of three. Packing and
+ *                          unpacking count as communication time.
+ *                          Result line: backend=hybrid_packed.
+ *   NBODY_WAIT_DIAG=1      diagnostic run: an MPI_Barrier before every
+ *                          exchange. Barrier time (arrival imbalance) and the
+ *                          exchange after it (synchronized collective time) are
+ *                          printed per rank on "wait_diag" lines. The barrier
+ *                          adds overhead, so these runs are not used for
+ *                          timings. Result line: backend=hybrid_waitdiag (or
+ *                          hybrid_packed_waitdiag).
  */
 #include "config.h"
 #include "nbody.h"
@@ -21,6 +34,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Order of the timing fields reduced across ranks. */
 enum {
@@ -53,10 +67,6 @@ static void build_counts(int n, int ranks, int *counts, int *displs)
  * its own range. Baseline variant: three MPI_Allgatherv calls (x, y, z) with
  * MPI_IN_PLACE, since each rank's own block already sits at displs[rank].
  * Masses never change and are not exchanged.
- *
- * Optimization candidate (Days 9-10, only if profiling shows comm matters):
- * pack x, y, z into one buffer and do a single Allgatherv. Record which
- * variant was measured.
  */
 static void exchange_positions(Particles *p, const int *counts,
                                const int *displs, MPI_Comm comm)
@@ -67,6 +77,38 @@ static void exchange_positions(Particles *p, const int *counts,
                    MPI_DOUBLE, comm);
     MPI_Allgatherv(MPI_IN_PLACE, 0, MPI_DATATYPE_NULL, p->z, counts, displs,
                    MPI_DOUBLE, comm);
+}
+
+/*
+ * Packed variant: one MPI_Allgatherv instead of three. buffer holds 3 * n
+ * doubles, x, y, z of each particle side by side, and counts3/displs3 are
+ * counts/displs times 3. Each rank writes its own particles into its block,
+ * the gather fills in everyone else's, and all positions are copied back.
+ * Results are bit-identical to the baseline: the same values are moved.
+ */
+static void exchange_positions_packed(Particles *p, int begin, int end,
+                                      double *buffer, const int *counts3,
+                                      const int *displs3, MPI_Comm comm)
+{
+    for (int i = begin; i < end; ++i) {
+        buffer[3 * i] = p->x[i];
+        buffer[3 * i + 1] = p->y[i];
+        buffer[3 * i + 2] = p->z[i];
+    }
+    MPI_Allgatherv(MPI_IN_PLACE, 0, MPI_DATATYPE_NULL, buffer, counts3,
+                   displs3, MPI_DOUBLE, comm);
+    for (int i = 0; i < p->n; ++i) {
+        p->x[i] = buffer[3 * i];
+        p->y[i] = buffer[3 * i + 1];
+        p->z[i] = buffer[3 * i + 2];
+    }
+}
+
+/* True if the environment variable `name` is set to `value`. */
+static int env_is(const char *name, const char *value)
+{
+    const char *setting = getenv(name);
+    return setting != NULL && strcmp(setting, value) == 0;
 }
 
 /*
@@ -174,6 +216,28 @@ int main(int argc, char **argv)
     }
     build_counts(n, ranks, counts, displs);
 
+    const int packed = env_is("NBODY_EXCHANGE", "packed");
+    const int wait_diag = env_is("NBODY_WAIT_DIAG", "1");
+
+    /* Packed variant: buffers allocated once, outside the timers. */
+    int *counts3 = NULL;
+    int *displs3 = NULL;
+    double *buffer = NULL;
+    if (packed) {
+        counts3 = malloc((size_t)ranks * sizeof *counts3);
+        displs3 = malloc((size_t)ranks * sizeof *displs3);
+        buffer = malloc(3 * (size_t)n * sizeof *buffer);
+        if (counts3 == NULL || displs3 == NULL || buffer == NULL) {
+            fprintf(stderr, "rank %d: failed to allocate packed buffer\n",
+                    rank);
+            MPI_Abort(comm, EXIT_FAILURE);
+        }
+        for (int r = 0; r < ranks; ++r) {
+            counts3[r] = 3 * counts[r];
+            displs3[r] = 3 * displs[r];
+        }
+    }
+
     /* The initial state is identical everywhere, so rank 0 can compute the
      * initial diagnostics from its own full copy. */
     CheckReport check = {0};
@@ -186,6 +250,7 @@ int main(int argc, char **argv)
     const double half_dt = 0.5 * config.dt;
     double times[T_COUNT] = {0.0};
     double t0;
+    double wait_seconds = 0.0; /* barrier time, NBODY_WAIT_DIAG runs only */
 
     /* Start all ranks together so the timers measure the same interval. */
     MPI_Barrier(comm);
@@ -203,8 +268,20 @@ int main(int argc, char **argv)
         particles_drift(&particles, begin, end, config.dt);
         times[T_INTEGRATION] += MPI_Wtime() - t0;
 
+        if (wait_diag) {
+            /* Time until the last rank arrives: arrival imbalance. */
+            t0 = MPI_Wtime();
+            MPI_Barrier(comm);
+            wait_seconds += MPI_Wtime() - t0;
+        }
+
         t0 = MPI_Wtime();
-        exchange_positions(&particles, counts, displs, comm);
+        if (packed) {
+            exchange_positions_packed(&particles, begin, end, buffer,
+                                      counts3, displs3, comm);
+        } else {
+            exchange_positions(&particles, counts, displs, comm);
+        }
         times[T_COMM] += MPI_Wtime() - t0;
 
         t0 = MPI_Wtime();
@@ -221,6 +298,20 @@ int main(int argc, char **argv)
     times[T_LOOP] = total_end - loop_start;
 
     /* Collective calls: every rank must take part, outside the timers. */
+    double *rank_diag = NULL;
+    if (wait_diag) {
+        /* Per-rank barrier and exchange totals, before the max-reduction
+         * overwrites rank 0's times. */
+        double mine[2] = {wait_seconds, times[T_COMM]};
+        if (rank == 0) {
+            rank_diag = malloc(2 * (size_t)ranks * sizeof *rank_diag);
+            if (rank_diag == NULL) {
+                fprintf(stderr, "rank 0: failed to allocate diagnostics\n");
+                MPI_Abort(comm, EXIT_FAILURE);
+            }
+        }
+        MPI_Gather(mine, 2, MPI_DOUBLE, rank_diag, 2, MPI_DOUBLE, 0, comm);
+    }
     reduce_max_timings(times, T_COUNT, rank, comm);
     const int nodes = count_nodes(comm);
     if (options.check || options.output_path != NULL) {
@@ -230,7 +321,9 @@ int main(int argc, char **argv)
     int exit_code = EXIT_SUCCESS;
     if (rank == 0) {
         const RunReport run = {
-            .backend = "hybrid",
+            .backend = packed ? (wait_diag ? "hybrid_packed_waitdiag"
+                                           : "hybrid_packed")
+                              : (wait_diag ? "hybrid_waitdiag" : "hybrid"),
             .mpi_ranks = ranks,
             .omp_threads = omp_get_max_threads(),
             .nodes = nodes,
@@ -249,6 +342,17 @@ int main(int argc, char **argv)
         }
         report_print(stdout, &config, &run, options.check ? &check : NULL);
 
+        if (wait_diag) {
+            /* One line per rank, totals over all steps. Not "backend="
+             * lines, so logs_to_csv.py skips them. */
+            for (int r = 0; r < ranks; ++r) {
+                printf("wait_diag rank=%d steps=%d wait_seconds=%.9f "
+                       "collective_seconds=%.9f\n",
+                       r, config.steps, rank_diag[2 * r],
+                       rank_diag[2 * r + 1]);
+            }
+        }
+
         if (options.output_path != NULL &&
             !report_write_state(options.output_path, &config, run.backend,
                                 &particles)) {
@@ -258,6 +362,10 @@ int main(int argc, char **argv)
         }
     }
 
+    free(rank_diag);
+    free(buffer);
+    free(counts3);
+    free(displs3);
     free(counts);
     free(displs);
     particles_free(&particles);
