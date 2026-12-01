@@ -1,0 +1,73 @@
+=== job metadata ===
+date=2026-12-01T21:26:49+01:00
+host=julia
+slurm_job_id=41445
+slurm_job_name=nbody-hybrid
+slurm_partition=cpu
+slurm_nodelist=julia
+slurm_ntasks=32
+slurm_cpus_per_task=1
+omp_num_threads=unset
+omp_proc_bind=close
+omp_places=cores
+git_head=aee3e20c008c2b93726347a2b064280f71f01ad9
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+ 
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      69%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+mpi_version=mpirun (Open MPI) 4.1.5
+mpi_plugin=pmix nodes=1 cores=32 splits_list=32x1 2x16
+mpi_tcp_networks=10.205.20.0/24
+mpi_pml=ob1 mpi_btl=self,vader,tcp
+nbody_exchange=three nbody_wait_diag=0
+command=./build/nbody_hybrid --n 100000 --steps 10 --dt 0.001 --eps 0.01 --seed 42
+=== check run split=32x1
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.470466807 loop_seconds=14.991061296 seconds_per_step=1.499106130 interactions_per_second=6.670575e+09 force_seconds=16.436051746 communication_seconds=3.004224410 integration_seconds=0.000240440 initial_energy=-0.47055129572309962 final_energy=-0.47055129572013732 energy_change=2.9622970743048427e-12 relative_energy_change=-6.2953754483932707e-12 initial_momentum_x=0 initial_momentum_y=0 initial_momentum_z=0 momentum_x=-6.0053932856809224e-20 momentum_y=-2.4894827715395921e-20 momentum_z=-1.7966362904651761e-20
+=== timed run split=32x1 rep=1
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.429943340 loop_seconds=14.955820611 seconds_per_step=1.495582061 interactions_per_second=6.686293e+09 force_seconds=16.380485060 communication_seconds=2.974061796 integration_seconds=0.000268250
+=== timed run split=32x1 rep=2
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.530388149 loop_seconds=14.985601710 seconds_per_step=1.498560171 interactions_per_second=6.673005e+09 force_seconds=16.500200661 communication_seconds=3.017316352 integration_seconds=0.000245676
+=== timed run split=32x1 rep=3
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.578322429 loop_seconds=15.102619347 seconds_per_step=1.510261935 interactions_per_second=6.621302e+09 force_seconds=16.527350156 communication_seconds=3.095024115 integration_seconds=0.000268219
+=== timed run split=2x16 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.220788961 loop_seconds=14.747807577 seconds_per_step=1.474780758 interactions_per_second=6.780601e+09 force_seconds=16.208838551 communication_seconds=2.651048394 integration_seconds=0.007002111
+=== timed run split=2x16 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=16.245321099 loop_seconds=14.777011314 seconds_per_step=1.477701131 interactions_per_second=6.767201e+09 force_seconds=16.233525596 communication_seconds=2.687921644 integration_seconds=0.006794665
+=== timed run split=2x16 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=1 gpu_model="none" host=julia slurm_job_id=41445 git_commit=serial-baseline-v1-75-g04edfb775fbc compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=17.548687937 loop_seconds=16.071318882 seconds_per_step=1.607131888 interactions_per_second=6.222202e+09 force_seconds=17.537598120 communication_seconds=3.883074677 integration_seconds=0.006239212
+JobID           JobName    Elapsed   TotalCPU  AllocCPUS     MaxRSS        NodeList      State 
+------------ ---------- ---------- ---------- ---------- ---------- --------------- ---------- 
+41445        nbody-hyb+   00:03:41   01:12:45         64                      julia    RUNNING 
+41445.batch       batch   00:03:41   00:00:00         64                      julia    RUNNING 
+41445.0      nbody_hyb+   00:01:01  21:24.599         64     20556K           julia  COMPLETED 
+41445.1      nbody_hyb+   00:00:18  09:08.904         64     10120K           julia  COMPLETED 
+41445.2      nbody_hyb+   00:00:18  09:12.412         64      9588K           julia  COMPLETED 
+41445.3      nbody_hyb+   00:00:19  09:14.300         64      9440K           julia  COMPLETED 
+41445.4      nbody_hyb+   00:00:17  07:53.539         64      8620K           julia  COMPLETED 
+41445.5      nbody_hyb+   00:00:17  07:53.803         64      8396K           julia  COMPLETED 
+41445.6      nbody_hyb+   00:00:18  07:58.316         64      8348K           julia  COMPLETED 
