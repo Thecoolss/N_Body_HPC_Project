@@ -62,6 +62,7 @@ sh scripts/job_metadata.sh
 echo "mpi_version=$(mpirun --version 2>/dev/null | head -n 1)"
 echo "mpi_tcp_networks=$OMPI_MCA_btl_tcp_if_include"
 echo "mpi_pml=$OMPI_MCA_pml mpi_btl=$OMPI_MCA_btl"
+echo "nbody_exchange=${NBODY_EXCHANGE:-three} nbody_wait_diag=${NBODY_WAIT_DIAG:-0}"
 echo "workload: n=$N steps=$STEPS"
 
 SRUN="srun --mpi=$MPI_PLUGIN --hint=nomultithread --cpu-bind=cores"
