@@ -1,0 +1,129 @@
+=== job metadata ===
+date=2026-12-02T02:11:58+01:00
+host=haskell
+slurm_job_id=41510
+slurm_job_name=nbody-rebound
+slurm_partition=cpu
+slurm_nodelist=haskell
+slurm_ntasks=1
+slurm_cpus_per_task=1
+omp_num_threads=1
+omp_proc_bind=unset
+omp_places=unset
+git_head=28aa529149df5e8352781707f82bc21cc6f0ec7b
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      67%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+rebound_commit=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888
++ make -C /var/tmp/nbody-rebound.q1NO5MUu/src CC=cc SERVER=0 OPENMP=0 MPI=0 GITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 'OPT=-std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas'
+make: Entering directory '/var/tmp/nbody-rebound.q1NO5MUu/src'
+Compiling source file rebound.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o rebound.o rebound.c
+Compiling source file tree.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o tree.o tree.c
+Compiling source file particle.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o particle.o particle.c
+Compiling source file gravity.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o gravity.o gravity.c
+Compiling source file integrator.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator.o integrator.c
+Compiling source file integrator_whfast.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_whfast.o integrator_whfast.c
+Compiling source file integrator_whfast512.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_whfast512.o integrator_whfast512.c
+Compiling source file integrator_saba.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_saba.o integrator_saba.c
+Compiling source file integrator_ias15.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_ias15.o integrator_ias15.c
+Compiling source file integrator_sei.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_sei.o integrator_sei.c
+Compiling source file integrator_bs.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_bs.o integrator_bs.c
+Compiling source file integrator_leapfrog.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_leapfrog.o integrator_leapfrog.c
+Compiling source file integrator_mercurius.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_mercurius.o integrator_mercurius.c
+Compiling source file integrator_trace.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_trace.o integrator_trace.c
+Compiling source file integrator_eos.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_eos.o integrator_eos.c
+Compiling source file boundary.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o boundary.o boundary.c
+Compiling source file input.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o input.o input.c
+Compiling source file binarydiff.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o binarydiff.o binarydiff.c
+Compiling source file output.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o output.o output.c
+Compiling source file collision.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o collision.o collision.c
+Compiling source file communication_mpi.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o communication_mpi.o communication_mpi.c
+Compiling source file display.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o display.o display.c
+Compiling source file tools.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o tools.o tools.c
+Compiling source file rotations.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o rotations.o rotations.c
+Compiling source file derivatives.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o derivatives.o derivatives.c
+Compiling source file simulationarchive.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o simulationarchive.o simulationarchive.c
+Compiling source file glad.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o glad.o glad.c
+Compiling source file integrator_janus.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o integrator_janus.o integrator_janus.c
+Compiling source file transformations.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o transformations.o transformations.c
+Compiling source file fmemopen.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o fmemopen.o fmemopen.c
+Compiling source file server.c ...
+cc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas  -o server.o server.c
+
+Linking shared library librebound.so ...
+cc -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -shared rebound.o tree.o particle.o gravity.o integrator.o integrator_whfast.o integrator_whfast512.o integrator_saba.o integrator_ias15.o integrator_sei.o integrator_bs.o integrator_leapfrog.o integrator_mercurius.o integrator_trace.o integrator_eos.o boundary.o input.o binarydiff.o output.o collision.o communication_mpi.o display.o tools.o rotations.o derivatives.o simulationarchive.o glad.o integrator_janus.o transformations.o fmemopen.o server.o -lm -lrt -o librebound.so
+
+The shared library rebound.o has been created successfully.
+make: Leaving directory '/var/tmp/nbody-rebound.q1NO5MUu/src'
++ cc -std=c11 -O2 -Iinclude -I/var/tmp/nbody-rebound.q1NO5MUu/src experiments/rebound/compare_forces.c src/particles.c src/force_serial.c -L/var/tmp/nbody-rebound.q1NO5MUu/src -Wl,-rpath,/var/tmp/nbody-rebound.q1NO5MUu/src -lrebound -lm -o /var/tmp/nbody-rebound.q1NO5MUu/compare_forces
++ srun --cpu-bind=cores /var/tmp/nbody-rebound.q1NO5MUu/compare_forces
+rebound_version=4.4.10
+n=2 seed=42 G=1 epsilon=0.01 max_abs_accel_error=0 status=PASS
+n=1000 seed=42 G=1 epsilon=0.01 max_abs_accel_error=8.8817842e-16 status=PASS
+solver=project_serial n=1000 rep=1 calls=10 seconds_per_force=0.00308068488
+solver=rebound_basic n=1000 rep=1 calls=10 seconds_per_force=0.00206729975
+solver=rebound_basic n=1000 rep=2 calls=10 seconds_per_force=0.0020548935
+solver=project_serial n=1000 rep=2 calls=10 seconds_per_force=0.00310679749
+solver=project_serial n=1000 rep=3 calls=10 seconds_per_force=0.00308088418
+solver=rebound_basic n=1000 rep=3 calls=10 seconds_per_force=0.00205061622
+n=5000 seed=42 G=1 epsilon=0.01 max_abs_accel_error=6.66133815e-16 status=PASS
+solver=project_serial n=5000 rep=1 calls=3 seconds_per_force=0.0771429141
+solver=rebound_basic n=5000 rep=1 calls=3 seconds_per_force=0.0513774756
+solver=rebound_basic n=5000 rep=2 calls=3 seconds_per_force=0.0514440176
+solver=project_serial n=5000 rep=2 calls=3 seconds_per_force=0.0769620795
+solver=project_serial n=5000 rep=3 calls=3 seconds_per_force=0.0770294626
+solver=rebound_basic n=5000 rep=3 calls=3 seconds_per_force=0.0515053816
++ rm -rf -- /var/tmp/nbody-rebound.q1NO5MUu

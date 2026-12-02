@@ -349,3 +349,38 @@ records `git_commit=...-g6a5502d0cc27`. The SIMD speedup reproduces (1.94× at
 Blackwell, cc120) while the original ran on `haskell` (Ada, cc89), so both GPU
 targets of the build are checked. Logs: `results/logs/*_3228[3-7].out`.
 
+
+## REBOUND reference comparison (one CPU core)
+
+From the repository root on SciTech, put REBOUND's pinned source in a
+compute-node-visible directory. The job builds both solvers with the same C
+compiler at `-O2`. OpenMP is disabled in REBOUND.
+
+```sh
+git clone --branch 4.4.10 --depth 1 https://github.com/hannorein/rebound.git ../rebound-4.4.10
+export REBOUND_SRC="$(cd ../rebound-4.4.10 && pwd)"
+sbatch --export=ALL slurm/rebound.sbatch
+```
+
+The job writes `results/logs/rebound_<jobid>.out`. Both kernels receive the
+same seeded particles in memory, with G=1 and epsilon=0.01. Check for PASS
+at N=2, 1000, and 5000. Each component must agree to within
+`1e-10 + 1e-8 * abs(reference)`. For N=1000 and 5000, report the median
+of the three seconds_per_force values per solver. Each repetition averages
+multiple evaluations on fixed positions after a correctness run. Initialization,
+integration, and state comparison are outside the timer. REBOUND 4.4.10's
+single-threaded basic gravity solver uses each unordered pair once. The
+project's original serial kernel evaluates both directions.
+
+[Job 41510](results/logs/rebound_41510.out) ran on one physical core of
+`haskell` with GCC 12.3.0 and REBOUND 4.4.10. The log records project base
+`28aa529`. All three acceleration checks passed, with exact agreement for
+the two-particle case.
+
+| Particles | Project serial (ms/force) | REBOUND basic (ms/force) | Project time / REBOUND time | Max absolute acceleration difference |
+|---:|---:|---:|---:|---:|
+| 1,000 | 3.081 | 2.055 | 1.499× | 8.88e-16 |
+| 5,000 | 77.029 | 51.444 | 1.497× | 6.66e-16 |
+
+REBOUND used about one-third less time per force evaluation at both sizes.
+The ratio measures the combined differences between these two implementations.
