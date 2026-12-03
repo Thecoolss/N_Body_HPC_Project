@@ -1,0 +1,88 @@
+=== job metadata ===
+date=2026-12-01T22:47:18+01:00
+host=haskell
+slurm_job_id=41470
+slurm_job_name=e6-simd-sweep
+slurm_partition=cpu
+slurm_nodelist=haskell
+slurm_ntasks=1
+slurm_cpus_per_task=32
+omp_num_threads=32
+omp_proc_bind=close
+omp_places=cores
+git_head=3d67b711cd9576d9e8d80481ec8190f0b5f69db4
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+ 
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      63%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+OMP_NUM_THREADS=32
+############ N=1000 STEPS=100 threads=32 ############
+command=./build/nbody_openmp_simd --n 1000 --steps 100 --dt 0.001 --eps 0.01 --seed 42
+=== timed run N=1000 rep=1
+backend=openmp_simd n=1000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.008171942 loop_seconds=0.006680427 seconds_per_step=0.000066804 interactions_per_second=1.495413e+10 force_seconds=0.007392335 communication_seconds=0.000000000 integration_seconds=0.000770753
+=== timed run N=1000 rep=2
+backend=openmp_simd n=1000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.008168607 loop_seconds=0.006813574 seconds_per_step=0.000068136 interactions_per_second=1.466191e+10 force_seconds=0.007380171 communication_seconds=0.000000000 integration_seconds=0.000779247
+=== timed run N=1000 rep=3
+backend=openmp_simd n=1000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.007699053 loop_seconds=0.006815036 seconds_per_step=0.000068150 interactions_per_second=1.465876e+10 force_seconds=0.006923986 communication_seconds=0.000000000 integration_seconds=0.000766460
+############ N=10000 STEPS=100 threads=32 ############
+command=./build/nbody_openmp_simd --n 10000 --steps 100 --dt 0.001 --eps 0.01 --seed 42
+=== timed run N=10000 rep=1
+backend=openmp_simd n=10000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.514575911 loop_seconds=0.507809517 seconds_per_step=0.005078095 interactions_per_second=1.969045e+10 force_seconds=0.507916265 communication_seconds=0.000000000 integration_seconds=0.006650775
+=== timed run N=10000 rep=2
+backend=openmp_simd n=10000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.514715296 loop_seconds=0.508382443 seconds_per_step=0.005083824 interactions_per_second=1.966826e+10 force_seconds=0.508106219 communication_seconds=0.000000000 integration_seconds=0.006600364
+=== timed run N=10000 rep=3
+backend=openmp_simd n=10000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=0.513740014 loop_seconds=0.507690310 seconds_per_step=0.005076903 interactions_per_second=1.969508e+10 force_seconds=0.507052578 communication_seconds=0.000000000 integration_seconds=0.006678847
+############ N=20000 STEPS=100 threads=32 ############
+command=./build/nbody_openmp_simd --n 20000 --steps 100 --dt 0.001 --eps 0.01 --seed 42
+=== timed run N=20000 rep=1
+backend=openmp_simd n=20000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=2.029178532 loop_seconds=2.007853694 seconds_per_step=0.020078537 interactions_per_second=1.992077e+10 force_seconds=2.015884429 communication_seconds=0.000000000 integration_seconds=0.013284304
+=== timed run N=20000 rep=2
+backend=openmp_simd n=20000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=2.034620208 loop_seconds=2.013686397 seconds_per_step=0.020136864 interactions_per_second=1.986307e+10 force_seconds=2.021152551 communication_seconds=0.000000000 integration_seconds=0.013458869
+=== timed run N=20000 rep=3
+backend=openmp_simd n=20000 steps=100 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=2.033076546 loop_seconds=2.012320518 seconds_per_step=0.020123205 interactions_per_second=1.987656e+10 force_seconds=2.019732290 communication_seconds=0.000000000 integration_seconds=0.013327950
+############ N=100000 STEPS=10 threads=32 ############
+command=./build/nbody_openmp_simd --n 100000 --steps 10 --dt 0.001 --eps 0.01 --seed 42
+=== timed run N=100000 rep=1
+backend=openmp_simd n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.655733967 loop_seconds=5.149862852 seconds_per_step=0.514986285 interactions_per_second=1.941780e+10 force_seconds=5.647623874 communication_seconds=0.000000000 integration_seconds=0.008105289
+=== timed run N=100000 rep=2
+backend=openmp_simd n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.653784335 loop_seconds=5.150273629 seconds_per_step=0.515027363 interactions_per_second=1.941625e+10 force_seconds=5.645638191 communication_seconds=0.000000000 integration_seconds=0.008143691
+=== timed run N=100000 rep=3
+backend=openmp_simd n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=32 nodes=1 gpu_model="none" host=haskell slurm_job_id=41470 git_commit=serial-baseline-v1-74-g3d67b711cd95 compiler=cc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.656828836 loop_seconds=5.152108151 seconds_per_step=0.515210815 interactions_per_second=1.940934e+10 force_seconds=5.648590677 communication_seconds=0.000000000 integration_seconds=0.008234484
+JobID           JobName    Elapsed   TotalCPU     MaxRSS        NodeList      State 
+------------ ---------- ---------- ---------- ---------- --------------- ---------- 
+41470        e6-simd-s+   00:00:35  13:06.237                    haskell    RUNNING 
+41470.batch       batch   00:00:35   00:00:00                    haskell    RUNNING 
+41470.0      nbody_ope+   00:00:01  00:00.296      9572K         haskell  COMPLETED 
+41470.1      nbody_ope+   00:00:00  00:00.273     12480K         haskell  COMPLETED 
+41470.2      nbody_ope+   00:00:01  00:00.275      9088K         haskell  COMPLETED 
+41470.3      nbody_ope+   00:00:01  00:16.456     10172K         haskell  COMPLETED 
+41470.4      nbody_ope+   00:00:01  00:16.461     10036K         haskell  COMPLETED 
+41470.5      nbody_ope+   00:00:01  00:16.435      8788K         haskell  COMPLETED 
+41470.6      nbody_ope+   00:00:02  01:04.927      9264K         haskell  COMPLETED 
+41470.7      nbody_ope+   00:00:03  01:05.105     12476K         haskell  COMPLETED 
+41470.8      nbody_ope+   00:00:02  01:05.060      9616K         haskell  COMPLETED 
+41470.9      nbody_ope+   00:00:06  03:00.324     10132K         haskell  COMPLETED 
+41470.10     nbody_ope+   00:00:07  03:00.366      9328K         haskell  COMPLETED 
+41470.11     nbody_ope+   00:00:06  03:00.254      8844K         haskell  COMPLETED 
