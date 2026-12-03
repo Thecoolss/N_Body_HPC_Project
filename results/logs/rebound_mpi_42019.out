@@ -1,0 +1,374 @@
+=== job metadata ===
+date=2026-12-03T22:43:59+01:00
+host=fortran
+slurm_job_id=42019
+slurm_job_name=rebound-tree
+slurm_partition=cpu
+slurm_nodelist=fortran
+slurm_ntasks=8
+slurm_cpus_per_task=1
+omp_num_threads=1
+omp_proc_bind=unset
+omp_places=unset
+git_head=28aa529149df5e8352781707f82bc21cc6f0ec7b
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      61%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+gcc -I/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/OpenMPI/4.1.5-GCC-12.3.0/include -L/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/OpenMPI/4.1.5-GCC-12.3.0/lib -L/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/hwloc/2.9.1-GCCcore-12.3.0/lib -L/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/libevent/2.1.12-GCCcore-12.3.0/lib -Wl,-rpath -Wl,/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/OpenMPI/4.1.5-GCC-12.3.0/lib -Wl,-rpath -Wl,/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/hwloc/2.9.1-GCCcore-12.3.0/lib -Wl,-rpath -Wl,/cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/amd/zen4/software/libevent/2.1.12-GCCcore-12.3.0/lib -Wl,--enable-new-dtags -lmpi
+rebound_commit=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 pml=ob1 btl=self,vader,tcp network=10.205.20.0/24
++ make -C /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src CC=mpicc MPI=1 OPENMP=0 SERVER=0 GITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 'OPT=-std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888'
+make: Entering directory '/home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src'
+Compiling source file rebound.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o rebound.o rebound.c
+Compiling source file tree.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o tree.o tree.c
+Compiling source file particle.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o particle.o particle.c
+Compiling source file gravity.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o gravity.o gravity.c
+Compiling source file integrator.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator.o integrator.c
+Compiling source file integrator_whfast.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_whfast.o integrator_whfast.c
+Compiling source file integrator_whfast512.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_whfast512.o integrator_whfast512.c
+Compiling source file integrator_saba.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_saba.o integrator_saba.c
+Compiling source file integrator_ias15.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_ias15.o integrator_ias15.c
+Compiling source file integrator_sei.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_sei.o integrator_sei.c
+Compiling source file integrator_bs.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_bs.o integrator_bs.c
+Compiling source file integrator_leapfrog.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_leapfrog.o integrator_leapfrog.c
+Compiling source file integrator_mercurius.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_mercurius.o integrator_mercurius.c
+Compiling source file integrator_trace.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_trace.o integrator_trace.c
+Compiling source file integrator_eos.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_eos.o integrator_eos.c
+Compiling source file boundary.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o boundary.o boundary.c
+Compiling source file input.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o input.o input.c
+Compiling source file binarydiff.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o binarydiff.o binarydiff.c
+Compiling source file output.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o output.o output.c
+Compiling source file collision.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o collision.o collision.c
+Compiling source file communication_mpi.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o communication_mpi.o communication_mpi.c
+Compiling source file display.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o display.o display.c
+Compiling source file tools.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o tools.o tools.c
+Compiling source file rotations.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o rotations.o rotations.c
+Compiling source file derivatives.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o derivatives.o derivatives.c
+Compiling source file simulationarchive.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o simulationarchive.o simulationarchive.c
+Compiling source file glad.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o glad.o glad.c
+Compiling source file integrator_janus.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o integrator_janus.o integrator_janus.c
+Compiling source file transformations.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o transformations.o transformations.c
+Compiling source file fmemopen.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o fmemopen.o fmemopen.c
+Compiling source file server.c ...
+mpicc -c -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -DMPI -o server.o server.c
+
+Linking shared library librebound.so ...
+mpicc -std=c99 -D_GNU_SOURCE -O2 -fPIC -Wno-unknown-pragmas -DGITHASH=3a1cbcbf2e4aaf3ac2ec37afcc4d08337bacb888 -shared rebound.o tree.o particle.o gravity.o integrator.o integrator_whfast.o integrator_whfast512.o integrator_saba.o integrator_ias15.o integrator_sei.o integrator_bs.o integrator_leapfrog.o integrator_mercurius.o integrator_trace.o integrator_eos.o boundary.o input.o binarydiff.o output.o collision.o communication_mpi.o display.o tools.o rotations.o derivatives.o simulationarchive.o glad.o integrator_janus.o transformations.o fmemopen.o server.o -lm -lrt -o librebound.so
+
+The shared library rebound.o has been created successfully.
+make: Leaving directory '/home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src'
++ mpicc -O2 -std=c11 -DMPI -Iinclude -I/home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src experiments/rebound_mpi/tree_scaling.c src/force_serial.c src/particles.c -L/home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src -Wl,-rpath,/home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/src -lrebound -lm -o /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling
++ for ranks in 1 2 4 8
++ nodes=1
++ ((  ranks % nodes != 0 || ranks > SLURM_NTASKS  ))
++ launch=(srun --mpi="${MPI_PLUGIN:-pmix}" --nodes="$nodes" -n "$ranks" --ntasks-per-node="$(( ranks / nodes ))" -c 1 --cpu-bind=cores --hint=nomultithread)
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling exact
+MPI-node: 0. Process id: 1779350.
+reference=direct n=1000 ranks=1 theta=0 relative_l2_error=1.13910286e-15 max_abs_error=2.88657986e-15
++ for rep in 1 2 3
++ echo 'rep=1 ranks=1 nodes=1'
+rep=1 ranks=1 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 0. Process id: 1779415.
+reference=direct n=5000 ranks=1 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.25 steps=10 seconds_per_step=0.0728303892
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 0. Process id: 1779486.
+reference=direct n=5000 ranks=1 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.5 steps=10 seconds_per_step=0.021808657
++ for rep in 1 2 3
++ echo 'rep=2 ranks=1 nodes=1'
+rep=2 ranks=1 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 0. Process id: 1779577.
+reference=direct n=5000 ranks=1 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.25 steps=10 seconds_per_step=0.0738066217
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 0. Process id: 1779652.
+reference=direct n=5000 ranks=1 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.5 steps=10 seconds_per_step=0.0217564207
++ for rep in 1 2 3
++ echo 'rep=3 ranks=1 nodes=1'
+rep=3 ranks=1 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 0. Process id: 1779720.
+reference=direct n=5000 ranks=1 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.25 steps=10 seconds_per_step=0.0733196079
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 1 --ntasks-per-node=1 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 0. Process id: 1779787.
+reference=direct n=5000 ranks=1 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=1 theta=0.5 steps=10 seconds_per_step=0.0221043673
++ for ranks in 1 2 4 8
++ nodes=1
++ ((  ranks % nodes != 0 || ranks > SLURM_NTASKS  ))
++ launch=(srun --mpi="${MPI_PLUGIN:-pmix}" --nodes="$nodes" -n "$ranks" --ntasks-per-node="$(( ranks / nodes ))" -c 1 --cpu-bind=cores --hint=nomultithread)
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling exact
+MPI-node: 1. Process id: 1779861.
+MPI-node: 0. Process id: 1779860.
+reference=direct n=1000 ranks=2 theta=0 relative_l2_error=1.13910286e-15 max_abs_error=2.88657986e-15
++ for rep in 1 2 3
++ echo 'rep=1 ranks=2 nodes=1'
+rep=1 ranks=2 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1779938.
+MPI-node: 0. Process id: 1779937.
+reference=direct n=5000 ranks=2 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.25 steps=10 seconds_per_step=0.0351868055
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780013.
+MPI-node: 0. Process id: 1780012.
+reference=direct n=5000 ranks=2 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.5 steps=10 seconds_per_step=0.0100983564
++ for rep in 1 2 3
++ echo 'rep=2 ranks=2 nodes=1'
+rep=2 ranks=2 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1780090.
+MPI-node: 0. Process id: 1780089.
+reference=direct n=5000 ranks=2 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.25 steps=10 seconds_per_step=0.0340826393
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780170.
+MPI-node: 0. Process id: 1780169.
+reference=direct n=5000 ranks=2 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.5 steps=10 seconds_per_step=0.0102508819
++ for rep in 1 2 3
++ echo 'rep=3 ranks=2 nodes=1'
+rep=3 ranks=2 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1780264.
+MPI-node: 0. Process id: 1780263.
+reference=direct n=5000 ranks=2 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.25 steps=10 seconds_per_step=0.0341807023
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 2 --ntasks-per-node=2 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780346.
+MPI-node: 0. Process id: 1780345.
+reference=direct n=5000 ranks=2 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=2 theta=0.5 steps=10 seconds_per_step=0.0100105153
++ for ranks in 1 2 4 8
++ nodes=1
++ ((  ranks % nodes != 0 || ranks > SLURM_NTASKS  ))
++ launch=(srun --mpi="${MPI_PLUGIN:-pmix}" --nodes="$nodes" -n "$ranks" --ntasks-per-node="$(( ranks / nodes ))" -c 1 --cpu-bind=cores --hint=nomultithread)
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling exact
+MPI-node: 1. Process id: 1780426.
+MPI-node: 2. Process id: 1780427.
+MPI-node: 3. Process id: 1780428.
+MPI-node: 0. Process id: 1780425.
+reference=direct n=1000 ranks=4 theta=0 relative_l2_error=1.13910286e-15 max_abs_error=2.88657986e-15
++ for rep in 1 2 3
++ echo 'rep=1 ranks=4 nodes=1'
+rep=1 ranks=4 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1780512.
+MPI-node: 2. Process id: 1780514.
+MPI-node: 3. Process id: 1780515.
+MPI-node: 0. Process id: 1780509.
+reference=direct n=5000 ranks=4 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.25 steps=10 seconds_per_step=0.0155799872
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780601.
+MPI-node: 2. Process id: 1780602.
+MPI-node: 3. Process id: 1780603.
+MPI-node: 0. Process id: 1780600.
+reference=direct n=5000 ranks=4 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.5 steps=10 seconds_per_step=0.0048029
++ for rep in 1 2 3
++ echo 'rep=2 ranks=4 nodes=1'
+rep=2 ranks=4 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1780666.
+MPI-node: 2. Process id: 1780667.
+MPI-node: 3. Process id: 1780668.
+MPI-node: 0. Process id: 1780665.
+reference=direct n=5000 ranks=4 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.25 steps=10 seconds_per_step=0.0154859526
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780757.
+MPI-node: 2. Process id: 1780758.
+MPI-node: 3. Process id: 1780759.
+MPI-node: 0. Process id: 1780756.
+reference=direct n=5000 ranks=4 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.5 steps=10 seconds_per_step=0.0047194741
++ for rep in 1 2 3
++ echo 'rep=3 ranks=4 nodes=1'
+rep=3 ranks=4 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 1. Process id: 1780844.
+MPI-node: 2. Process id: 1780845.
+MPI-node: 3. Process id: 1780846.
+MPI-node: 0. Process id: 1780843.
+reference=direct n=5000 ranks=4 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.25 steps=10 seconds_per_step=0.0152899326
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 4 --ntasks-per-node=4 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 1. Process id: 1780935.
+MPI-node: 2. Process id: 1780936.
+MPI-node: 3. Process id: 1780937.
+MPI-node: 0. Process id: 1780934.
+reference=direct n=5000 ranks=4 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=4 theta=0.5 steps=10 seconds_per_step=0.0046335956
++ for ranks in 1 2 4 8
++ nodes=1
++ ((  ranks % nodes != 0 || ranks > SLURM_NTASKS  ))
++ launch=(srun --mpi="${MPI_PLUGIN:-pmix}" --nodes="$nodes" -n "$ranks" --ntasks-per-node="$(( ranks / nodes ))" -c 1 --cpu-bind=cores --hint=nomultithread)
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling exact
+MPI-node: 2. Process id: 1781033.
+MPI-node: 3. Process id: 1781034.
+MPI-node: 4. Process id: 1781035.
+MPI-node: 5. Process id: 1781036.
+MPI-node: 1. Process id: 1781032.
+MPI-node: 6. Process id: 1781037.
+MPI-node: 7. Process id: 1781038.
+MPI-node: 0. Process id: 1781031.
+reference=direct n=1000 ranks=8 theta=0 relative_l2_error=1.13910286e-15 max_abs_error=2.88657986e-15
++ for rep in 1 2 3
++ echo 'rep=1 ranks=8 nodes=1'
+rep=1 ranks=8 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 6. Process id: 1781121.
+MPI-node: 7. Process id: 1781122.
+MPI-node: 1. Process id: 1781116.
+MPI-node: 2. Process id: 1781117.
+MPI-node: 3. Process id: 1781118.
+MPI-node: 4. Process id: 1781119.
+MPI-node: 5. Process id: 1781120.
+MPI-node: 0. Process id: 1781115.
+reference=direct n=5000 ranks=8 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.25 steps=10 seconds_per_step=0.0075839554
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 6. Process id: 1781189.
+MPI-node: 7. Process id: 1781190.
+MPI-node: 1. Process id: 1781184.
+MPI-node: 2. Process id: 1781185.
+MPI-node: 3. Process id: 1781186.
+MPI-node: 4. Process id: 1781187.
+MPI-node: 5. Process id: 1781188.
+MPI-node: 0. Process id: 1781183.
+reference=direct n=5000 ranks=8 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.5 steps=10 seconds_per_step=0.0024393624
++ for rep in 1 2 3
++ echo 'rep=2 ranks=8 nodes=1'
+rep=2 ranks=8 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 6. Process id: 1781250.
+MPI-node: 7. Process id: 1781251.
+MPI-node: 0. Process id: 1781244.
+reference=direct n=5000 ranks=8 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.25 steps=10 seconds_per_step=0.0076224921
+MPI-node: 2. Process id: 1781246.
+MPI-node: 3. Process id: 1781247.
+MPI-node: 4. Process id: 1781248.
+MPI-node: 5. Process id: 1781249.
+MPI-node: 1. Process id: 1781245.
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 6. Process id: 1781311.
+MPI-node: 7. Process id: 1781312.
+MPI-node: 0. Process id: 1781305.
+reference=direct n=5000 ranks=8 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.5 steps=10 seconds_per_step=0.002423726
+MPI-node: 1. Process id: 1781306.
+MPI-node: 2. Process id: 1781307.
+MPI-node: 3. Process id: 1781308.
+MPI-node: 4. Process id: 1781309.
+MPI-node: 5. Process id: 1781310.
++ for rep in 1 2 3
++ echo 'rep=3 ranks=8 nodes=1'
+rep=3 ranks=8 nodes=1
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling tight
+MPI-node: 6. Process id: 1781374.
+MPI-node: 7. Process id: 1781375.
+MPI-node: 0. Process id: 1781368.
+reference=direct n=5000 ranks=8 theta=0.25 relative_l2_error=0.000539444513 max_abs_error=0.000974412455
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.25 steps=10 seconds_per_step=0.0078276306
+MPI-node: 1. Process id: 1781369.
+MPI-node: 2. Process id: 1781370.
+MPI-node: 3. Process id: 1781371.
+MPI-node: 4. Process id: 1781372.
+MPI-node: 5. Process id: 1781373.
++ for mode in tight loose
++ srun --mpi=pmix --nodes=1 -n 8 --ntasks-per-node=8 -c 1 --cpu-bind=cores --hint=nomultithread /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX/tree_scaling loose
+MPI-node: 6. Process id: 1781437.
+MPI-node: 7. Process id: 1781438.
+MPI-node: 0. Process id: 1781431.
+reference=direct n=5000 ranks=8 theta=0.5 relative_l2_error=0.00500814497 max_abs_error=0.0171852142
+solver=rebound_mpi_tree version=4.4.10 n=5000 ranks=8 theta=0.5 steps=10 seconds_per_step=0.0024108824
+MPI-node: 1. Process id: 1781432.
+MPI-node: 2. Process id: 1781433.
+MPI-node: 3. Process id: 1781434.
+MPI-node: 4. Process id: 1781435.
+MPI-node: 5. Process id: 1781436.
++ rm -rf -- /home/hpcb11/group_assignment/HPC_Project/build/rebound-mpi.tcZxyjUX

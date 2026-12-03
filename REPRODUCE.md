@@ -350,6 +350,10 @@ Blackwell, cc120) while the original ran on `haskell` (Ada, cc89), so both GPU
 targets of the build are checked. Logs: `results/logs/*_3228[3-7].out`.
 
 
+## REBOUND MPI tree scaling and direct MPI comparison
+
+See the [experiment procedure, recorded timings and analysis commands](experiments/rebound_mpi/README.md).
+
 ## REBOUND reference comparison (one CPU core)
 
 From the repository root on SciTech, put REBOUND's pinned source in a
