@@ -1,0 +1,89 @@
+=== job metadata ===
+date=2026-12-03T22:58:17+01:00
+host=julia
+slurm_job_id=42029
+slurm_job_name=pair-symmetry
+slurm_partition=cpu
+slurm_nodelist=julia
+slurm_ntasks=1
+slurm_cpus_per_task=32
+omp_num_threads=unset
+omp_proc_bind=close
+omp_places=cores
+git_head=28aa529149df5e8352781707f82bc21cc6f0ec7b
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9745 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      66%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
++ cc -std=c11 -O2 -Wall -Wextra -fopenmp -Iinclude experiments/pair_symmetry/compare.c src/particles.c src/force_serial.c src/force_openmp.c -lm -o /var/tmp/tmp.LusEqOCRJ5/compare
++ for threads in 1 32
++ OMP_NUM_THREADS=1
++ srun -n 1 -c 1 --cpu-bind=cores --hint=nomultithread /var/tmp/tmp.LusEqOCRJ5/compare
+seed=42 G=1 epsilon=0.01 threads=1
+check=PASS n=1 threads=1 symmetric=0 max_abs_error=0
+check=PASS n=1 threads=1 symmetric=1 max_abs_error=0
+check=PASS n=2 threads=1 symmetric=0 max_abs_error=0
+check=PASS n=2 threads=1 symmetric=1 max_abs_error=0
+check=PASS n=1000 threads=1 symmetric=0 max_abs_error=0
+check=PASS n=1000 threads=1 symmetric=1 max_abs_error=0
+solver=directed n=1000 threads=1 rep=1 calls=10 seconds_per_force=0.00343033187
+solver=symmetric n=1000 threads=1 rep=1 calls=10 seconds_per_force=0.00229545468
+solver=symmetric n=1000 threads=1 rep=2 calls=10 seconds_per_force=0.00229737125
+solver=directed n=1000 threads=1 rep=2 calls=10 seconds_per_force=0.00343744559
+solver=directed n=1000 threads=1 rep=3 calls=10 seconds_per_force=0.00344156632
+solver=symmetric n=1000 threads=1 rep=3 calls=10 seconds_per_force=0.0022958572
+check=PASS n=5000 threads=1 symmetric=0 max_abs_error=0
+check=PASS n=5000 threads=1 symmetric=1 max_abs_error=0
+solver=directed n=5000 threads=1 rep=1 calls=3 seconds_per_force=0.0853301383
+solver=symmetric n=5000 threads=1 rep=1 calls=3 seconds_per_force=0.0572334525
+solver=symmetric n=5000 threads=1 rep=2 calls=3 seconds_per_force=0.057216426
+solver=directed n=5000 threads=1 rep=2 calls=3 seconds_per_force=0.085555541
+solver=directed n=5000 threads=1 rep=3 calls=3 seconds_per_force=0.0855786124
+solver=symmetric n=5000 threads=1 rep=3 calls=3 seconds_per_force=0.0572938286
++ for threads in 1 32
++ OMP_NUM_THREADS=32
++ srun -n 1 -c 32 --cpu-bind=cores --hint=nomultithread /var/tmp/tmp.LusEqOCRJ5/compare
+seed=42 G=1 epsilon=0.01 threads=32
+check=PASS n=1 threads=32 symmetric=0 max_abs_error=0
+check=PASS n=1 threads=32 symmetric=1 max_abs_error=0
+check=PASS n=2 threads=32 symmetric=0 max_abs_error=0
+check=PASS n=2 threads=32 symmetric=1 max_abs_error=0
+check=PASS n=1000 threads=32 symmetric=0 max_abs_error=0
+check=PASS n=1000 threads=32 symmetric=1 max_abs_error=2.22044605e-15
+solver=directed n=1000 threads=32 rep=1 calls=10 seconds_per_force=0.000140875299
+solver=symmetric n=1000 threads=32 rep=1 calls=10 seconds_per_force=0.000136694591
+solver=symmetric n=1000 threads=32 rep=2 calls=10 seconds_per_force=0.000135959592
+solver=directed n=1000 threads=32 rep=2 calls=10 seconds_per_force=0.000141137652
+solver=directed n=1000 threads=32 rep=3 calls=10 seconds_per_force=0.000139347184
+solver=symmetric n=1000 threads=32 rep=3 calls=10 seconds_per_force=0.000134342257
+check=PASS n=5000 threads=32 symmetric=0 max_abs_error=0
+check=PASS n=5000 threads=32 symmetric=1 max_abs_error=3.99680289e-15
+solver=directed n=5000 threads=32 rep=1 calls=3 seconds_per_force=0.00327716023
+solver=symmetric n=5000 threads=32 rep=1 calls=3 seconds_per_force=0.00222236291
+solver=symmetric n=5000 threads=32 rep=2 calls=3 seconds_per_force=0.00217873634
+solver=directed n=5000 threads=32 rep=2 calls=3 seconds_per_force=0.00332479551
+solver=directed n=5000 threads=32 rep=3 calls=3 seconds_per_force=0.0032844233
+solver=symmetric n=5000 threads=32 rep=3 calls=3 seconds_per_force=0.00220617714
++ rm -rf -- /var/tmp/tmp.LusEqOCRJ5

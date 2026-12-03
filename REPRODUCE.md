@@ -189,6 +189,10 @@ The matplotlib module uses the same GCC 12.3.0 toolchain as `env/modules.sh`.
 Load it in a fresh shell or after `env/modules.sh`, not after
 `env/modules_openacc.sh`.
 
+## Pair-symmetry force benchmark
+
+See the [experiment procedure, recorded timings and analysis commands](experiments/pair_symmetry/README.md).
+
 ## Optimization: SIMD force kernel (E8)
 
 `nbody_openmp_simd` is the OpenMP backend with a vectorized force loop
