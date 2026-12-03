@@ -1,0 +1,88 @@
+=== job metadata ===
+date=2026-12-03T23:21:32+01:00
+host=fortran
+slurm_job_id=42047
+slurm_job_name=nbody-hybrid
+slurm_partition=cpu
+slurm_nodelist=fortran
+slurm_ntasks=8
+slurm_cpus_per_task=1
+omp_num_threads=unset
+omp_proc_bind=close
+omp_places=cores
+git_head=28aa529149df5e8352781707f82bc21cc6f0ec7b
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      60%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+mpi_version=mpirun (Open MPI) 4.1.5
+mpi_plugin=pmix nodes=1 cores=8 splits_list=1x1 2x1 4x1 8x1
+mpi_tcp_networks=10.205.20.0/24
+mpi_pml=ob1 mpi_btl=self,vader,tcp
+nbody_exchange=three nbody_wait_diag=0
+command=./build/nbody_hybrid --n 5000 --steps 10 --dt 0.001 --eps 0.01 --seed 42
+=== check run split=8x1
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.123264450 loop_seconds=0.112037793 seconds_per_step=0.011203779 interactions_per_second=2.230944e+09 force_seconds=0.122407526 communication_seconds=0.001150227 integration_seconds=0.000044961 initial_energy=-0.47185762405819387 final_energy=-0.47185762404698667 energy_change=1.1207201833229874e-11 relative_energy_change=-2.3751236097114957e-11 initial_momentum_x=0 initial_momentum_y=0 initial_momentum_z=0 momentum_x=-1.4809841687149407e-20 momentum_y=9.5397085684515576e-20 momentum_z=2.456395547037471e-20
+=== timed run split=1x1 rep=1
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.967551652 loop_seconds=0.878219680 seconds_per_step=0.087821968 interactions_per_second=2.846099e+08 force_seconds=0.967378955 communication_seconds=0.000004156 integration_seconds=0.000166466
+=== timed run split=1x1 rep=2
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.959096649 loop_seconds=0.871881034 seconds_per_step=0.087188103 interactions_per_second=2.866790e+08 force_seconds=0.958926357 communication_seconds=0.000005234 integration_seconds=0.000163436
+=== timed run split=1x1 rep=3
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=1 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.965459479 loop_seconds=0.876759001 seconds_per_step=0.087675900 interactions_per_second=2.850840e+08 force_seconds=0.965287012 communication_seconds=0.000004357 integration_seconds=0.000166450
+=== timed run split=2x1 rep=1
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.483908257 loop_seconds=0.439661380 seconds_per_step=0.043966138 interactions_per_second=5.685057e+08 force_seconds=0.483642594 communication_seconds=0.000438669 integration_seconds=0.000086610
+=== timed run split=2x1 rep=2
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.482051847 loop_seconds=0.437842981 seconds_per_step=0.043784298 interactions_per_second=5.708668e+08 force_seconds=0.481777700 communication_seconds=0.000248259 integration_seconds=0.000084707
+=== timed run split=2x1 rep=3
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.484509050 loop_seconds=0.440090598 seconds_per_step=0.044009060 interactions_per_second=5.679512e+08 force_seconds=0.484198735 communication_seconds=0.000253268 integration_seconds=0.000087390
+=== timed run split=4x1 rep=1
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.243881617 loop_seconds=0.221875264 seconds_per_step=0.022187526 interactions_per_second=1.126534e+09 force_seconds=0.243264672 communication_seconds=0.001064136 integration_seconds=0.000083823
+=== timed run split=4x1 rep=2
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.245263609 loop_seconds=0.222926643 seconds_per_step=0.022292664 interactions_per_second=1.121221e+09 force_seconds=0.244614501 communication_seconds=0.001067302 integration_seconds=0.000081993
+=== timed run split=4x1 rep=3
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.243160440 loop_seconds=0.220997172 seconds_per_step=0.022099717 interactions_per_second=1.131010e+09 force_seconds=0.242584214 communication_seconds=0.000952843 integration_seconds=0.000078889
+=== timed run split=8x1 rep=1
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.123505410 loop_seconds=0.112419595 seconds_per_step=0.011241959 interactions_per_second=2.223367e+09 force_seconds=0.122667595 communication_seconds=0.001165023 integration_seconds=0.000049255
+=== timed run split=8x1 rep=2
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.122787087 loop_seconds=0.111784366 seconds_per_step=0.011178437 interactions_per_second=2.236001e+09 force_seconds=0.121970567 communication_seconds=0.001141284 integration_seconds=0.000044840
+=== timed run split=8x1 rep=3
+backend=hybrid n=5000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=1 nodes=1 gpu_model="none" host=fortran slurm_job_id=42047 git_commit=28aa529149df compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=0.123870109 loop_seconds=0.112757157 seconds_per_step=0.011275716 interactions_per_second=2.216711e+09 force_seconds=0.123073800 communication_seconds=0.001224657 integration_seconds=0.000046927
+JobID           JobName    Elapsed   TotalCPU  AllocCPUS     MaxRSS        NodeList      State
+------------ ---------- ---------- ---------- ---------- ---------- --------------- ----------
+42047        nbody-hyb+   00:00:21  00:24.286         16                    fortran    RUNNING
+42047.batch       batch   00:00:21   00:00:00         16                    fortran    RUNNING
+42047.0      nbody_hyb+   00:00:01  00:03.386         16      9380K         fortran  COMPLETED
+42047.1      nbody_hyb+   00:00:01  00:01.080          2      9692K         fortran  COMPLETED
+42047.2      nbody_hyb+   00:00:02  00:01.077          2      9856K         fortran  COMPLETED
+42047.3      nbody_hyb+   00:00:01  00:01.085          2      8200K         fortran  COMPLETED
+42047.4      nbody_hyb+   00:00:02  00:01.241          4      9304K         fortran  COMPLETED
+42047.5      nbody_hyb+   00:00:01  00:01.235          4      8624K         fortran  COMPLETED
+42047.6      nbody_hyb+   00:00:01  00:01.242          4      8588K         fortran  COMPLETED
+42047.7      nbody_hyb+   00:00:01  00:01.726          8      8200K         fortran  COMPLETED
+42047.8      nbody_hyb+   00:00:01  00:01.716          8      8320K         fortran  COMPLETED
+42047.9      nbody_hyb+   00:00:02  00:01.706          8      9024K         fortran  COMPLETED
+42047.10     nbody_hyb+   00:00:01  00:02.930         16      9776K         fortran  COMPLETED
+42047.11     nbody_hyb+   00:00:01  00:02.948         16      9512K         fortran  COMPLETED
+42047.12     nbody_hyb+   00:00:01  00:02.908         16      9660K         fortran  COMPLETED
