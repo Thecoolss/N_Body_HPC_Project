@@ -71,8 +71,10 @@ def add_run(table, run, node_names):
                               ("force", "force_seconds"),
                               ("collective", "collective_seconds")):
             if field in mine[0]:
+                # force_seconds also counts the initial force evaluation
+                evals = steps + 1 if field == "force_seconds" else steps
                 table[key][column].append(
-                    mean(1000 * float(r[field]) / steps for r in mine))
+                    mean(1000 * float(r[field]) / evals for r in mine))
 
 
 if __name__ == "__main__":
