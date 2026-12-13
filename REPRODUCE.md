@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Cluster | SciTech, nodes `haskell`, `fortran` and `julia`: each 2 × AMD EPYC 9755 (128 cores each, SMT 2, 512 logical CPUs, 2 NUMA nodes). Partitions `cpu` (default), `gpu` and `interactive` all span the three nodes. Per-user limit 64 CPUs = 32 physical cores with `--hint=nomultithread` |
+| Cluster | SciTech, nodes `haskell` and `fortran` (each 2 × AMD EPYC 9755) and `julia` (2 × AMD EPYC 9745); every node has 128 cores per socket, SMT 2, 512 logical CPUs and 2 NUMA nodes (CPU model as printed by `lscpu` in each job log). Partitions `cpu` (default), `gpu` and `interactive` all span the three nodes. Per-user limit 64 CPUs = 32 physical cores with `--hint=nomultithread`. Nodes are shared with other users' jobs |
 | Modules | `env/modules.sh`: `OpenMPI/4.1.5-GCC-12.3.0` (loads `GCC/12.3.0`; `mpicc` wraps the same gcc 12.3.0) for serial, OpenMP and hybrid. `env/modules_openacc.sh`: `nvhpc/25.7` (`nvc`, CUDA 12.9) for OpenACC only |
 | GPUs | haskell: 2 × RTX 6000 Ada (cc89); fortran: 2 × and julia: 1 × RTX PRO 6000 Blackwell (cc120). Request with `--partition=gpu --gres=gpu:1` |
 | Login node | `rust`, a QEMU virtual CPU without AVX: do not build with `-march=native` or `-gpu=ccnative` there |
@@ -25,7 +25,7 @@ cd N_Body_HPC_Project
 git checkout <commit-or-tag>    # the reproducibility check below used 6a5502d
 . env/modules.sh
 make clean
-make            # nbody_serial, nbody_openmp, nbody_hybrid
+make            # nbody_serial, nbody_openmp, nbody_openmp_simd, nbody_hybrid, nbody_hybrid_simd
 make test       # unit + CLI tests; one core, no MPI or GPU needed
 ```
 
@@ -78,12 +78,19 @@ sbatch --time=00:40:00 --export=ALL,N=100000,STEPS=10 slurm/serial.sbatch
 
 All sweep binaries were built from `0f39c80938b5`. The job logs show
 `git_head=6d94fd8`, a later commit that only added a log file, so the code is
-identical. Collect the runs with:
+identical. Collect the runs with (this regenerates both files exactly):
 
 ```sh
-python3 scripts/logs_to_csv.py results/logs/serial_*.out \
+SERIAL_LOGS="results/logs/serial_28010.out results/logs/serial_28024.out \
+    results/logs/serial_28025.out results/logs/serial_28026.out \
+    results/logs/serial_28027.out results/logs/serial_28028.out"
+python3 scripts/logs_to_csv.py $SERIAL_LOGS \
     --csv results/serial_runs.csv --summary results/serial_summary.md
 ```
+
+List the six logs explicitly: `results/logs/serial_*.out` also matches
+`serial_32283.out`, the rerun from the reproducibility check below, which is
+not part of the baseline.
 
 Medians of 3 timed repetitions (spread = (max − min) / median):
 
@@ -231,6 +238,41 @@ the login node has no AVX.
 Jobs 30410 and 30413 ran before `BINARY` existed in `slurm/openmp.sbatch`;
 the commands above reproduce the same command lines (`command=` in each log).
 
+## Hybrid backend with the SIMD kernel
+
+`nbody_hybrid_simd` is `nbody_hybrid` with the E8 force kernel and
+`-fno-math-errno`; `make` builds both. The hybrid scripts take the same
+`BINARY` option. Validation, one node, and two nodes with a scalar baseline
+from the same day:
+
+```sh
+. env/modules.sh && make
+sbatch --nodelist=fortran,haskell --export=ALL,BINARY=build/nbody_hybrid_simd \
+    slurm/validate_hybrid.sbatch
+sbatch --nodelist=fortran --export=ALL,BINARY=build/nbody_hybrid_simd slurm/hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,haskell \
+    --export=ALL,BINARY=build/nbody_hybrid_simd,SPLITS="2x16 4x8 8x4 16x2 32x1" \
+    slurm/hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,haskell \
+    --export=ALL,SPLITS="2x16 4x8 8x4 16x2 32x1" slurm/hybrid.sbatch
+python3 scripts/logs_to_csv.py results/logs/hybrid_42356.out \
+    results/logs/hybrid_42357.out results/logs/hybrid_42358.out
+```
+
+The last command prints the median table (no summary file is committed).
+
+| Run | Job | Node(s) | Binary | Log |
+|---|---:|---|---|---|
+| Validation against serial, 1–16 ranks, 1–2 nodes | 42354 | `fortran`, `haskell` | `9814f98f253c` | `results/logs/validate_hybrid_42354.out` |
+| SIMD, one node, 6 splits | 42356 | `fortran` | `9814f98f253c` | `results/logs/hybrid_42356.out` |
+| SIMD, two nodes, 16 + 16 cores | 42357 | `fortran`, `haskell` | `9814f98f253c` | `results/logs/hybrid_42357.out` |
+| Scalar, two nodes, 16 + 16 cores | 42358 | `fortran`, `haskell` | `9814f98f253c` | `results/logs/hybrid_42358.out` |
+
+N = 100,000, 10 steps, median of 3. Validation: 13 of 13 runs PASS, largest
+difference from serial 3.1e-16. One node: 0.505–0.516 s/step on every split,
+1.94× (32×1) to 2.07× faster than the scalar E4 runs (job 28858). Two nodes:
+0.600–0.691 s/step with SIMD and 1.136–1.359 s/step scalar.
+
 ## Hybrid correctness on the cluster
 
 ```sh
@@ -242,7 +284,7 @@ Job 28692 (`git_head` `3cf8754`, nodes `fortran` and `haskell`) compares
 (N = 1,000, 100 steps): 1, 2, 3, 4, 7 and 8 ranks on one node; 2, 3, 8 and 16
 ranks on two nodes; and 2, 4 and 8 ranks × 2 threads on two nodes. All PASS. Log: `results/logs/validate_hybrid_28692.out`.
 
-## Bottleneck analysis (E7, in progress)
+## Bottleneck analysis (E7)
 
 Threads vs ranks on the same 32 cores. Pure OpenMP at N = 100,000, pinned to
 `fortran` like E4:
@@ -289,12 +331,33 @@ sbatch slurm/e6_openmp_sweep.sbatch       # CPU: 32 threads on haskell
 sbatch slurm/e6_openacc_sweep.sbatch      # builds nbody_openacc on the GPU node
 
 python3 scripts/plot_e6_crossover.py results/logs/e6_openacc_28906.out \
-    results/logs/e6_openmp_29841.out results/logs/serial_*.out \
+    results/logs/e6_openmp_29841.out $SERIAL_LOGS \
     --out results/e6_crossover
 ```
 
-The last command regenerates `results/e6_crossover.csv` exactly (checked) and,
+`$SERIAL_LOGS` is the list of six serial logs from the serial sweep above. The
+last command regenerates `results/e6_crossover.csv` exactly (checked) and,
 with `module load matplotlib/3.7.2-gfbf-2023a`, `results/e6_crossover.png`.
+
+**Vectorized CPU against the GPU.** The same comparison with the SIMD kernel
+(`nbody_openmp_simd`, see E8) on 32 cores of `haskell`. The script pins
+`haskell` itself:
+
+```sh
+. env/modules.sh && make
+sbatch slurm/e6_simd_sweep.sbatch         # SIMD CPU: 32 threads on haskell
+python3 scripts/plot_e6_crossover.py results/logs/e6_openacc_28906.out \
+    results/logs/e6_openmp_29841.out results/logs/e6_simd_41470.out \
+    $SERIAL_LOGS --out results/e6_crossover_simd
+```
+
+The last command regenerates `results/e6_crossover_simd.csv` exactly (checked)
+and, with matplotlib loaded, `results/e6_crossover_simd.png` (figure 4 of the
+report).
+
+| Run | Job | Node | Binary | Log |
+|---|---:|---|---|---|
+| SIMD CPU sweep | 41470 | `haskell`, 32 cores | `3d67b711cd95`, `-fno-math-errno` | `results/logs/e6_simd_41470.out` |
 
 | Run | Job | Node / device | Binary | Log |
 |---|---:|---|---|---|
@@ -306,12 +369,12 @@ when the job ran, but the binary was built from clean `cb4ef19` (its
 `git_commit` has no `-dirty` suffix). Its N = 20,000 time (0.0386 s/step)
 matches E2 (0.0389 s/step, job 28604).
 
-| N | GPU s/step | CPU, 32 threads, s/step | Faster |
-|---:|---:|---:|---|
-| 1,000 | 0.000809 | 0.000118 | CPU, 6.9× |
-| 10,000 | 0.00724 | 0.00970 | GPU, 1.3× |
-| 20,000 | 0.0275 | 0.0386 | GPU, 1.4× |
-| 100,000 | 0.407 | 1.022 | GPU, 2.5× |
+| N | GPU s/step | CPU scalar, 32 threads | Faster (scalar CPU) | CPU SIMD, 32 threads | Faster (SIMD CPU) |
+|---:|---:|---:|---|---:|---|
+| 1,000 | 0.000809 | 0.000118 | CPU, 6.9× | 0.0000681 | CPU, 11.9× |
+| 10,000 | 0.00724 | 0.00970 | GPU, 1.3× | 0.00508 | CPU, 1.43× |
+| 20,000 | 0.0275 | 0.0386 | GPU, 1.4× | 0.0201 | CPU, 1.37× |
+| 100,000 | 0.407 | 1.022 | GPU, 2.5× | 0.515 | GPU, 1.27× |
 
 All GPU runs pass the comparison with serial. The first single-N check, job
 28623 (`results/logs/openacc_28623.out`, N = 1,000), also passed.
@@ -320,6 +383,100 @@ Run the OpenACC commands in their own login shell. `module purge` does not
 undo nvhpc's `PATH` change, so `. env/modules.sh` afterwards in the same shell
 links with `/usr/bin/ld` and the hybrid build fails with `undefined reference
 to hwloc_...` (`env/modules.sh` warns about this).
+
+## Two-node diagnosis: waiting, packed exchange and node speed
+
+`nbody_hybrid` and `nbody_hybrid_simd` read two environment variables; the
+defaults reproduce every other hybrid result in this file.
+
+| Variable | Effect | `backend=` suffix |
+|---|---|---|
+| `NBODY_WAIT_DIAG=1` | `MPI_Barrier` before each exchange; prints one `wait_diag` line per rank with the barrier time (waiting for other ranks) and the exchange time after it. Diagnostic only | `_waitdiag` |
+| `NBODY_EXCHANGE=packed` | x, y and z packed into one buffer and one `MPI_Allgatherv`, instead of three calls | `_packed` |
+
+All runs: N = 100,000, 10 steps, 16 + 16 cores on two nodes or 32 cores on one.
+
+**1 December, `fortran` + `julia`.** Validation of both exchange variants,
+then the waiting diagnosis, then three gathers against packed (5 repetitions
+each), then each node alone:
+
+```sh
+. env/modules.sh && make
+SPLITS2="2x16 4x8 8x4 16x2 32x1"
+sbatch --nodelist=fortran,julia slurm/validate_hybrid.sbatch
+sbatch --nodelist=fortran,julia --export=ALL,NBODY_EXCHANGE=packed slurm/validate_hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,julia \
+    --export=ALL,NBODY_WAIT_DIAG=1,SPLITS="$SPLITS2" slurm/hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,julia \
+    --export=ALL,REPS=5,SPLITS="$SPLITS2" slurm/hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,julia \
+    --export=ALL,NBODY_EXCHANGE=packed,REPS=5,SPLITS="$SPLITS2" slurm/hybrid.sbatch
+sbatch --nodelist=fortran --export=ALL,SPLITS="32x1 2x16" slurm/hybrid.sbatch
+sbatch --nodelist=julia --export=ALL,SPLITS="32x1 2x16" slurm/hybrid.sbatch
+```
+
+**12 December, `fortran` + `haskell`.** The waiting diagnosis with the scalar
+and SIMD kernels, then each node alone:
+
+```sh
+SPLITS2="2x16 4x8 8x4 16x2 32x1"
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,haskell \
+    --export=ALL,NBODY_WAIT_DIAG=1,SPLITS="$SPLITS2" slurm/hybrid.sbatch
+sbatch --nodes=2 --ntasks-per-node=16 --nodelist=fortran,haskell \
+    --export=ALL,BINARY=build/nbody_hybrid_simd,NBODY_WAIT_DIAG=1,SPLITS="$SPLITS2" \
+    slurm/hybrid.sbatch
+sbatch --nodelist=fortran --export=ALL,SPLITS="2x16 32x1" slurm/hybrid.sbatch
+sbatch --nodelist=haskell --export=ALL,SPLITS="2x16 32x1" slurm/hybrid.sbatch
+```
+
+Regenerate the committed summaries from the logs (each command below
+reproduces its file exactly; checked):
+
+```sh
+L=results/logs
+python3 scripts/logs_to_csv.py $L/hybrid_41440.out $L/hybrid_41441.out \
+    --csv results/exchange_runs.csv --summary results/exchange_summary.md
+python3 scripts/wait_diag_summary.py $L/hybrid_41439.out > results/wait_diag_summary.md
+python3 scripts/wait_diag_summary.py $L/hybrid_45051.out $L/hybrid_45052.out \
+    > results/wait_diag_summary_fortran_haskell.md
+python3 scripts/wait_diag_by_node.py $L/hybrid_45051.out $L/hybrid_45052.out \
+    > results/wait_diag_by_node_fortran_haskell.md
+python3 scripts/logs_to_csv.py $L/hybrid_45053.out $L/hybrid_45054.out \
+    --summary results/node_check_fortran_haskell.md
+python3 scripts/logs_to_csv.py $L/hybrid_41444.out $L/hybrid_41445.out   # prints only
+python3 scripts/wait_diag_by_node.py $L/hybrid_41439.out                 # prints only
+```
+
+| Run | Job | Node(s) | Binary | `git_head` | Log |
+|---|---:|---|---|---|---|
+| Validation, three gathers | 41437 | `fortran`, `julia` | `04edfb775fbc` | `04edfb7` | `results/logs/validate_hybrid_41437.out` |
+| Validation, packed | 41438 | `fortran`, `julia` | `04edfb775fbc` | `04edfb7` | `results/logs/validate_hybrid_41438.out` |
+| Waiting diagnosis, scalar | 41439 | `fortran`, `julia` | `04edfb775fbc` | `04edfb7` | `results/logs/hybrid_41439.out` |
+| Three gathers, 5 reps | 41440 | `fortran`, `julia` | `04edfb775fbc` | `04edfb7` | `results/logs/hybrid_41440.out` |
+| Packed, 5 reps | 41441 | `fortran`, `julia` | `04edfb775fbc` | `04edfb7` | `results/logs/hybrid_41441.out` |
+| `fortran` alone | 41444 | `fortran` | `04edfb775fbc` | `aee3e20` | `results/logs/hybrid_41444.out` |
+| `julia` alone | 41445 | `julia` | `04edfb775fbc` | `aee3e20` | `results/logs/hybrid_41445.out` |
+| Waiting diagnosis, scalar | 45051 | `fortran`, `haskell` | `2bfbb0cd6811` | `2bfbb0c` | `results/logs/hybrid_45051.out` |
+| Waiting diagnosis, SIMD | 45052 | `fortran`, `haskell` | `2bfbb0cd6811` | `2bfbb0c` | `results/logs/hybrid_45052.out` |
+| `fortran` alone | 45053 | `fortran` | `2bfbb0cd6811` | `2bfbb0c` | `results/logs/hybrid_45053.out` |
+| `haskell` alone | 45054 | `haskell` | `2bfbb0cd6811` | `2bfbb0c` | `results/logs/hybrid_45054.out` |
+
+`aee3e20` only adds summary files to `04edfb7`, so the job script and binary
+are the same.
+
+Results:
+
+- **Validation:** both exchange variants pass 13 of 13 comparisons with serial;
+  packed is bit-identical to three gathers [41437, 41438].
+- **Waiting against transfer:** after the barrier, the exchange takes 2–9 ms per
+  step on `fortran` + `julia` [41439] and 1.3–5 ms on `fortran` + `haskell`,
+  except 57–75 ms at 2×16 (one rank per node) [45051, 45052]. On 1 December
+  ranks on `fortran` waited 97–167 ms per step for ranks on `julia`, and
+  `julia` alone was 34% (2×16) and 47% (32×1) slower than `fortran` alone
+  [41444, 41445]. On 12 December `fortran` and `haskell` alone agree within
+  0.2% [45053, 45054].
+- **Packed exchange:** −1.7% to +0.2% against three gathers, within the 0.7–3.7%
+  spread between repetitions [41440, 41441].
 
 ## Reproducibility check (18 Nov 2026)
 
