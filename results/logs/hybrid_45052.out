@@ -1,0 +1,471 @@
+=== job metadata ===
+date=2026-12-12T17:58:34+01:00
+host=fortran
+slurm_job_id=45052
+slurm_job_name=nbody-hybrid
+slurm_partition=cpu
+slurm_nodelist=fortran,haskell
+slurm_ntasks=32
+slurm_cpus_per_task=1
+omp_num_threads=unset
+omp_proc_bind=close
+omp_places=cores
+git_head=2bfbb0cd68111939a81323476463a446e3fddc19
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+ 
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      53%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+mpi_version=mpirun (Open MPI) 4.1.5
+mpi_plugin=pmix nodes=2 cores=32 splits_list=2x16 4x8 8x4 16x2 32x1
+mpi_tcp_networks=10.205.20.0/24
+mpi_pml=ob1 mpi_btl=self,vader,tcp
+nbody_exchange=three nbody_wait_diag=1
+command=./build/nbody_hybrid_simd --n 100000 --steps 10 --dt 0.001 --eps 0.01 --seed 42
+=== check run split=32x1
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.557457032 loop_seconds=5.056798572 seconds_per_step=0.505679857 interactions_per_second=1.977516e+10 force_seconds=5.540284719 communication_seconds=0.014348057 integration_seconds=0.000205481 initial_energy=-0.47055129572309962 final_energy=-0.47055129572013732 energy_change=2.9622970743048427e-12 relative_energy_change=-6.2953754483932707e-12 initial_momentum_x=0 initial_momentum_y=0 initial_momentum_z=0 momentum_x=3.4164006864512011e-20 momentum_y=-7.3850685088734311e-21 momentum_z=3.7831105315112721e-21
+wait_diag rank=0 steps=10 wait_seconds=0.027596644 collective_seconds=0.014100515 force_seconds=5.513370110
+wait_diag rank=1 steps=10 wait_seconds=0.058534211 collective_seconds=0.014116698 force_seconds=5.479150215
+wait_diag rank=2 steps=10 wait_seconds=0.051508843 collective_seconds=0.014052198 force_seconds=5.486465663
+wait_diag rank=3 steps=10 wait_seconds=0.007091849 collective_seconds=0.014027085 force_seconds=5.536131316
+wait_diag rank=4 steps=10 wait_seconds=0.023783442 collective_seconds=0.013960044 force_seconds=5.517198101
+wait_diag rank=5 steps=10 wait_seconds=0.038504758 collective_seconds=0.013889756 force_seconds=5.502709135
+wait_diag rank=6 steps=10 wait_seconds=0.021192394 collective_seconds=0.013759801 force_seconds=5.520075500
+wait_diag rank=7 steps=10 wait_seconds=0.044363691 collective_seconds=0.013731349 force_seconds=5.495029380
+wait_diag rank=8 steps=10 wait_seconds=0.003375804 collective_seconds=0.013669216 force_seconds=5.540284719
+wait_diag rank=9 steps=10 wait_seconds=0.038598626 collective_seconds=0.013569028 force_seconds=5.501183710
+wait_diag rank=10 steps=10 wait_seconds=0.031425565 collective_seconds=0.013503739 force_seconds=5.510445350
+wait_diag rank=11 steps=10 wait_seconds=0.053631144 collective_seconds=0.013423569 force_seconds=5.485334594
+wait_diag rank=12 steps=10 wait_seconds=0.058203932 collective_seconds=0.013339227 force_seconds=5.480221898
+wait_diag rank=13 steps=10 wait_seconds=0.066495017 collective_seconds=0.013280745 force_seconds=5.472051347
+wait_diag rank=14 steps=10 wait_seconds=0.032838746 collective_seconds=0.013167739 force_seconds=5.508053113
+wait_diag rank=15 steps=10 wait_seconds=0.062376552 collective_seconds=0.013149315 force_seconds=5.476492164
+wait_diag rank=16 steps=10 wait_seconds=0.038570729 collective_seconds=0.014348057 force_seconds=5.500942761
+wait_diag rank=17 steps=10 wait_seconds=0.054541251 collective_seconds=0.014248854 force_seconds=5.483236396
+wait_diag rank=18 steps=10 wait_seconds=0.027854491 collective_seconds=0.014156727 force_seconds=5.512970969
+wait_diag rank=19 steps=10 wait_seconds=0.027054511 collective_seconds=0.014153574 force_seconds=5.514210582
+wait_diag rank=20 steps=10 wait_seconds=0.005747301 collective_seconds=0.014049409 force_seconds=5.536599627
+wait_diag rank=21 steps=10 wait_seconds=0.050587069 collective_seconds=0.013912486 force_seconds=5.488347061
+wait_diag rank=22 steps=10 wait_seconds=0.042888438 collective_seconds=0.013987710 force_seconds=5.496033524
+wait_diag rank=23 steps=10 wait_seconds=0.034523277 collective_seconds=0.014074565 force_seconds=5.506384191
+wait_diag rank=24 steps=10 wait_seconds=0.033733043 collective_seconds=0.013943153 force_seconds=5.505613684
+wait_diag rank=25 steps=10 wait_seconds=0.050287746 collective_seconds=0.013853101 force_seconds=5.488457332
+wait_diag rank=26 steps=10 wait_seconds=0.054094494 collective_seconds=0.013731984 force_seconds=5.483880270
+wait_diag rank=27 steps=10 wait_seconds=0.043262127 collective_seconds=0.013707856 force_seconds=5.496598762
+wait_diag rank=28 steps=10 wait_seconds=0.085466489 collective_seconds=0.013588501 force_seconds=5.449261494
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.0
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.2
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.1
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.3
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.4
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.5
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.6
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.7
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.8
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.9
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.10
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.11
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.12
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.13
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.14
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000201.7e3336e4.15
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+wait_diag rank=29 steps=10 wait_seconds=0.060712637 collective_seconds=0.013530935 force_seconds=5.476316522
+wait_diag rank=30 steps=10 wait_seconds=0.061010796 collective_seconds=0.013392314 force_seconds=5.475680454
+wait_diag rank=31 steps=10 wait_seconds=0.050836225 collective_seconds=0.013441804 force_seconds=5.487781080
+=== timed run split=2x16 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=6.233825370 loop_seconds=5.733883009 seconds_per_step=0.573388301 interactions_per_second=1.744001e+10 force_seconds=5.622750054 communication_seconds=0.586674521 integration_seconds=0.003728436
+wait_diag rank=0 steps=10 wait_seconds=0.020702866 collective_seconds=0.586674521 force_seconds=5.622750054
+wait_diag rank=1 steps=10 wait_seconds=0.150147479 collective_seconds=0.550530899 force_seconds=5.507153245
+=== timed run split=2x16 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=6.200531744 loop_seconds=5.702961491 seconds_per_step=0.570296149 interactions_per_second=1.753457e+10 force_seconds=5.604601451 communication_seconds=0.739881646 integration_seconds=0.003653665
+wait_diag rank=0 steps=10 wait_seconds=0.060488949 collective_seconds=0.531844991 force_seconds=5.604601451
+wait_diag rank=1 steps=10 wait_seconds=0.000186175 collective_seconds=0.739881646 force_seconds=5.451162592
+=== timed run split=2x16 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=6.198555055 loop_seconds=5.697558811 seconds_per_step=0.569755881 interactions_per_second=1.755120e+10 force_seconds=5.621323731 communication_seconds=0.554537341 integration_seconds=0.003879022
+wait_diag rank=0 steps=10 wait_seconds=0.019083439 collective_seconds=0.554537341 force_seconds=5.621323731
+wait_diag rank=1 steps=10 wait_seconds=0.130157365 collective_seconds=0.550524480 force_seconds=5.490004699
+=== timed run split=4x8 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.702317443 loop_seconds=5.198105704 seconds_per_step=0.519810570 interactions_per_second=1.923758e+10 force_seconds=5.659715756 communication_seconds=0.031391518 integration_seconds=0.001804014
+wait_diag rank=0 steps=10 wait_seconds=0.016742179 collective_seconds=0.029438928 force_seconds=5.653750407
+wait_diag rank=1 steps=10 wait_seconds=0.009479435 collective_seconds=0.031312299 force_seconds=5.659715756
+wait_diag rank=2 steps=10 wait_seconds=0.056717191 collective_seconds=0.029348439 force_seconds=5.610467738
+wait_diag rank=3 steps=10 wait_seconds=0.066731378 collective_seconds=0.031391518 force_seconds=5.597311593
+=== timed run split=4x8 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.665525285 loop_seconds=5.165785717 seconds_per_step=0.516578572 interactions_per_second=1.935795e+10 force_seconds=5.625796672 communication_seconds=0.036084533 integration_seconds=0.001849175
+wait_diag rank=0 steps=10 wait_seconds=0.026614076 collective_seconds=0.032633046 force_seconds=5.601813386
+wait_diag rank=1 steps=10 wait_seconds=0.001789725 collective_seconds=0.036084533 force_seconds=5.625796672
+wait_diag rank=2 steps=10 wait_seconds=0.004693292 collective_seconds=0.034384653 force_seconds=5.624275118
+wait_diag rank=3 steps=10 wait_seconds=0.022601074 collective_seconds=0.034368137 force_seconds=5.604150008
+=== timed run split=4x8 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.717663754 loop_seconds=5.213738902 seconds_per_step=0.521373890 interactions_per_second=1.917990e+10 force_seconds=5.680843046 communication_seconds=0.033429602 integration_seconds=0.001873632
+wait_diag rank=0 steps=10 wait_seconds=0.064809475 collective_seconds=0.031340720 force_seconds=5.614796763
+wait_diag rank=1 steps=10 wait_seconds=0.001569825 collective_seconds=0.033429602 force_seconds=5.680843046
+wait_diag rank=2 steps=10 wait_seconds=0.037196669 collective_seconds=0.032638965 force_seconds=5.644039195
+wait_diag rank=3 steps=10 wait_seconds=0.030498468 collective_seconds=0.031888140 force_seconds=5.650117583
+=== timed run split=8x4 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.699975929 loop_seconds=5.196313218 seconds_per_step=0.519631322 interactions_per_second=1.924422e+10 force_seconds=5.652475100 communication_seconds=0.035196257 integration_seconds=0.000891499
+wait_diag rank=0 steps=10 wait_seconds=0.069515796 collective_seconds=0.030238794 force_seconds=5.592037420
+wait_diag rank=1 steps=10 wait_seconds=0.052038435 collective_seconds=0.030287638 force_seconds=5.614553160
+wait_diag rank=2 steps=10 wait_seconds=0.060866394 collective_seconds=0.035196257 force_seconds=5.596285744
+wait_diag rank=3 steps=10 wait_seconds=0.045538653 collective_seconds=0.034528807 force_seconds=5.614140664
+wait_diag rank=4 steps=10 wait_seconds=0.012305586 collective_seconds=0.033179850 force_seconds=5.652475100
+wait_diag rank=5 steps=10 wait_seconds=0.020946994 collective_seconds=0.032490567 force_seconds=5.646057073
+wait_diag rank=6 steps=10 wait_seconds=0.057845303 collective_seconds=0.033531576 force_seconds=5.601371602
+wait_diag rank=7 steps=10 wait_seconds=0.015453835 collective_seconds=0.033388669 force_seconds=5.648231359
+=== timed run split=8x4 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.670312958 loop_seconds=5.170875673 seconds_per_step=0.517087567 interactions_per_second=1.933889e+10 force_seconds=5.625931497 communication_seconds=0.034896479 integration_seconds=0.000883990
+wait_diag rank=0 steps=10 wait_seconds=0.043675664 collective_seconds=0.030697539 force_seconds=5.592512318
+wait_diag rank=1 steps=10 wait_seconds=0.011604338 collective_seconds=0.031986330 force_seconds=5.625931497
+wait_diag rank=2 steps=10 wait_seconds=0.053442291 collective_seconds=0.033498979 force_seconds=5.580241469
+wait_diag rank=3 steps=10 wait_seconds=0.063747054 collective_seconds=0.034896479 force_seconds=5.568335339
+wait_diag rank=4 steps=10 wait_seconds=0.036272288 collective_seconds=0.032546690 force_seconds=5.594916149
+wait_diag rank=5 steps=10 wait_seconds=0.015868872 collective_seconds=0.032441983 force_seconds=5.620679966
+wait_diag rank=6 steps=10 wait_seconds=0.056518762 collective_seconds=0.033249913 force_seconds=5.573994573
+wait_diag rank=7 steps=10 wait_seconds=0.026789294 collective_seconds=0.034321238 force_seconds=5.604936734
+=== timed run split=8x4 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.695055543 loop_seconds=5.192362645 seconds_per_step=0.519236265 interactions_per_second=1.925886e+10 force_seconds=5.654905734 communication_seconds=0.030581481 integration_seconds=0.000892859
+wait_diag rank=0 steps=10 wait_seconds=0.048361318 collective_seconds=0.026718193 force_seconds=5.614174250
+wait_diag rank=1 steps=10 wait_seconds=0.053220869 collective_seconds=0.027864989 force_seconds=5.612016593
+wait_diag rank=2 steps=10 wait_seconds=0.033515994 collective_seconds=0.030581481 force_seconds=5.626931584
+wait_diag rank=3 steps=10 wait_seconds=0.065694933 collective_seconds=0.029285300 force_seconds=5.593426727
+wait_diag rank=4 steps=10 wait_seconds=0.011324753 collective_seconds=0.028326253 force_seconds=5.654905734
+wait_diag rank=5 steps=10 wait_seconds=0.061933943 collective_seconds=0.029129874 force_seconds=5.597265724
+wait_diag rank=6 steps=10 wait_seconds=0.085465064 collective_seconds=0.029962350 force_seconds=5.569294183
+wait_diag rank=7 steps=10 wait_seconds=0.033293609 collective_seconds=0.029147360 force_seconds=5.628635024
+=== timed run split=16x2 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.707471306 loop_seconds=5.205098200 seconds_per_step=0.520509820 interactions_per_second=1.921174e+10 force_seconds=5.640839641 communication_seconds=0.050143533 integration_seconds=0.000431699
+wait_diag rank=0 steps=10 wait_seconds=0.029493165 collective_seconds=0.043638475 force_seconds=5.623125513
+wait_diag rank=1 steps=10 wait_seconds=0.085608059 collective_seconds=0.047886559 force_seconds=5.559139424
+wait_diag rank=2 steps=10 wait_seconds=0.019548143 collective_seconds=0.046659234 force_seconds=5.640839641
+wait_diag rank=3 steps=10 wait_seconds=0.078749202 collective_seconds=0.048319420 force_seconds=5.566097272
+wait_diag rank=4 steps=10 wait_seconds=0.043315781 collective_seconds=0.048255184 force_seconds=5.605475395
+wait_diag rank=5 steps=10 wait_seconds=0.078076575 collective_seconds=0.050143533 force_seconds=5.563697662
+wait_diag rank=6 steps=10 wait_seconds=0.040754885 collective_seconds=0.049121496 force_seconds=5.605153264
+wait_diag rank=7 steps=10 wait_seconds=0.054650444 collective_seconds=0.049623673 force_seconds=5.590224102
+wait_diag rank=8 steps=10 wait_seconds=0.086708272 collective_seconds=0.047910432 force_seconds=5.570205445
+wait_diag rank=9 steps=10 wait_seconds=0.100055492 collective_seconds=0.050140152 force_seconds=5.550689938
+wait_diag rank=10 steps=10 wait_seconds=0.092329047 collective_seconds=0.045406862 force_seconds=5.563348510
+wait_diag rank=11 steps=10 wait_seconds=0.069052559 collective_seconds=0.050130379 force_seconds=5.584001401
+wait_diag rank=12 steps=10 wait_seconds=0.064707341 collective_seconds=0.049083267 force_seconds=5.588248838
+wait_diag rank=13 steps=10 wait_seconds=0.052100524 collective_seconds=0.049347487 force_seconds=5.601960108
+wait_diag rank=14 steps=10 wait_seconds=0.085786678 collective_seconds=0.049973455 force_seconds=5.564323523
+wait_diag rank=15 steps=10 wait_seconds=0.082975183 collective_seconds=0.048955639 force_seconds=5.569017926
+=== timed run split=16x2 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.722885042 loop_seconds=5.221429913 seconds_per_step=0.522142991 interactions_per_second=1.915165e+10 force_seconds=5.650710856 communication_seconds=0.052498936 integration_seconds=0.000442195
+wait_diag rank=0 steps=10 wait_seconds=0.086263768 collective_seconds=0.044780311 force_seconds=5.584910827
+wait_diag rank=1 steps=10 wait_seconds=0.026842375 collective_seconds=0.044887007 force_seconds=5.650710856
+wait_diag rank=2 steps=10 wait_seconds=0.040209033 collective_seconds=0.045745450 force_seconds=5.632126625
+wait_diag rank=3 steps=10 wait_seconds=0.042342042 collective_seconds=0.046023779 force_seconds=5.629852265
+wait_diag rank=4 steps=10 wait_seconds=0.031118335 collective_seconds=0.051003494 force_seconds=5.637613661
+wait_diag rank=5 steps=10 wait_seconds=0.109559654 collective_seconds=0.052498936 force_seconds=5.552871854
+wait_diag rank=6 steps=10 wait_seconds=0.042204403 collective_seconds=0.050285452 force_seconds=5.625288143
+wait_diag rank=7 steps=10 wait_seconds=0.099997211 collective_seconds=0.049700653 force_seconds=5.565676768
+wait_diag rank=8 steps=10 wait_seconds=0.030622719 collective_seconds=0.050975199 force_seconds=5.639943683
+wait_diag rank=9 steps=10 wait_seconds=0.141791021 collective_seconds=0.050314587 force_seconds=5.520655470
+wait_diag rank=10 steps=10 wait_seconds=0.100499893 collective_seconds=0.049611313 force_seconds=5.563690202
+wait_diag rank=11 steps=10 wait_seconds=0.077749839 collective_seconds=0.049723726 force_seconds=5.590102082
+wait_diag rank=12 steps=10 wait_seconds=0.103908417 collective_seconds=0.048792287 force_seconds=5.562066036
+wait_diag rank=13 steps=10 wait_seconds=0.079528105 collective_seconds=0.050674446 force_seconds=5.582952599
+wait_diag rank=14 steps=10 wait_seconds=0.099884599 collective_seconds=0.048767603 force_seconds=5.568651448
+wait_diag rank=15 steps=10 wait_seconds=0.153193328 collective_seconds=0.049453649 force_seconds=5.506352937
+=== timed run split=16x2 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.735569859 loop_seconds=5.232042748 seconds_per_step=0.523204275 interactions_per_second=1.911280e+10 force_seconds=5.680942641 communication_seconds=0.053162644 integration_seconds=0.000442163
+wait_diag rank=0 steps=10 wait_seconds=0.098828504 collective_seconds=0.044416373 force_seconds=5.581780893
+wait_diag rank=1 steps=10 wait_seconds=0.086315989 collective_seconds=0.045145989 force_seconds=5.594874148
+wait_diag rank=2 steps=10 wait_seconds=0.114774079 collective_seconds=0.045006680 force_seconds=5.564885810
+wait_diag rank=3 steps=10 wait_seconds=0.120179385 collective_seconds=0.047008544 force_seconds=5.559429474
+wait_diag rank=4 steps=10 wait_seconds=0.074539499 collective_seconds=0.049089358 force_seconds=5.604950407
+wait_diag rank=5 steps=10 wait_seconds=0.060951493 collective_seconds=0.053162644 force_seconds=5.615123813
+wait_diag rank=6 steps=10 wait_seconds=0.065662493 collective_seconds=0.050501848 force_seconds=5.612500922
+wait_diag rank=7 steps=10 wait_seconds=0.091808985 collective_seconds=0.051485562 force_seconds=5.579669624
+wait_diag rank=8 steps=10 wait_seconds=0.071403778 collective_seconds=0.051322178 force_seconds=5.608966062
+wait_diag rank=9 steps=10 wait_seconds=0.055253710 collective_seconds=0.051064980 force_seconds=5.624446704
+wait_diag rank=10 steps=10 wait_seconds=0.022920164 collective_seconds=0.050383148 force_seconds=5.659656038
+wait_diag rank=11 steps=10 wait_seconds=0.002936206 collective_seconds=0.051381925 force_seconds=5.680942641
+wait_diag rank=12 steps=10 wait_seconds=0.089480971 collective_seconds=0.047609520 force_seconds=5.590990807
+wait_diag rank=13 steps=10 wait_seconds=0.132138169 collective_seconds=0.052973357 force_seconds=5.534232915
+wait_diag rank=14 steps=10 wait_seconds=0.080882649 collective_seconds=0.050442614 force_seconds=5.596085071
+wait_diag rank=15 steps=10 wait_seconds=0.151146862 collective_seconds=0.050740934 force_seconds=5.518093083
+=== timed run split=32x1 rep=1
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.567797945 loop_seconds=5.063829025 seconds_per_step=0.506382903 interactions_per_second=1.974770e+10 force_seconds=5.551401206 communication_seconds=0.013037732 integration_seconds=0.000223265
+wait_diag rank=0 steps=10 wait_seconds=0.062711880 collective_seconds=0.012919751 force_seconds=5.484939800
+wait_diag rank=1 steps=10 wait_seconds=0.073087365 collective_seconds=0.012998129 force_seconds=5.473763393
+wait_diag rank=2 steps=10 wait_seconds=0.063440484 collective_seconds=0.012947639 force_seconds=5.484209747
+wait_diag rank=3 steps=10 wait_seconds=0.065190445 collective_seconds=0.012907066 force_seconds=5.482885605
+wait_diag rank=4 steps=10 wait_seconds=0.049717527 collective_seconds=0.012826102 force_seconds=5.499769603
+wait_diag rank=5 steps=10 wait_seconds=0.072785893 collective_seconds=0.012711947 force_seconds=5.474568673
+wait_diag rank=6 steps=10 wait_seconds=0.068246570 collective_seconds=0.012626801 force_seconds=5.479871257
+wait_diag rank=7 steps=10 wait_seconds=0.050019428 collective_seconds=0.012625969 force_seconds=5.499408209
+wait_diag rank=8 steps=10 wait_seconds=0.065144882 collective_seconds=0.012351855 force_seconds=5.483551752
+wait_diag rank=9 steps=10 wait_seconds=0.076163911 collective_seconds=0.012394534 force_seconds=5.471395549
+wait_diag rank=10 steps=10 wait_seconds=0.076959896 collective_seconds=0.012256638 force_seconds=5.470036690
+wait_diag rank=11 steps=10 wait_seconds=0.075772665 collective_seconds=0.012257177 force_seconds=5.471506088
+wait_diag rank=12 steps=10 wait_seconds=0.074900473 collective_seconds=0.012127708 force_seconds=5.472752082
+wait_diag rank=13 steps=10 wait_seconds=0.082485035 collective_seconds=0.012114201 force_seconds=5.464085519
+wait_diag rank=14 steps=10 wait_seconds=0.049115242 collective_seconds=0.011971447 force_seconds=5.501737133
+wait_diag rank=15 steps=10 wait_seconds=0.092280409 collective_seconds=0.011964956 force_seconds=5.453820495
+wait_diag rank=16 steps=10 wait_seconds=0.004254445 collective_seconds=0.012961730 force_seconds=5.550431213
+wait_diag rank=17 steps=10 wait_seconds=0.049638608 collective_seconds=0.013037732 force_seconds=5.500507973
+wait_diag rank=18 steps=10 wait_seconds=0.051611819 collective_seconds=0.012969192 force_seconds=5.497476835
+wait_diag rank=19 steps=10 wait_seconds=0.013195331 collective_seconds=0.012944324 force_seconds=5.540500265
+wait_diag rank=20 steps=10 wait_seconds=0.026296266 collective_seconds=0.012821073 force_seconds=5.526593307
+wait_diag rank=21 steps=10 wait_seconds=0.067764811 collective_seconds=0.012882554 force_seconds=5.479690459
+wait_diag rank=22 steps=10 wait_seconds=0.003020709 collective_seconds=0.012842105 force_seconds=5.551401206
+wait_diag rank=23 steps=10 wait_seconds=0.060085438 collective_seconds=0.012872159 force_seconds=5.488615002
+wait_diag rank=24 steps=10 wait_seconds=0.046430382 collective_seconds=0.012781535 force_seconds=5.503147333
+wait_diag rank=25 steps=10 wait_seconds=0.074801368 collective_seconds=0.012795265 force_seconds=5.472111297
+wait_diag rank=26 steps=10 wait_seconds=0.053804946 collective_seconds=0.012637030 force_seconds=5.495175682
+wait_diag rank=27 steps=10 wait_seconds=0.043906399 collective_seconds=0.012650883 force_seconds=5.505637323
+wait_diag rank=28 steps=10 wait_seconds=0.017588023 collective_seconds=0.012513871 force_seconds=5.534869307
+wait_diag rank=29 steps=10 wait_seconds=0.057233574 collective_seconds=0.012514982 force_seconds=5.491170390
+wait_diag rank=30 steps=10 wait_seconds=0.063858866 collective_seconds=0.012334585 force_seconds=5.484231561
+wait_diag rank=31 steps=10 wait_seconds=0.037063847 collective_seconds=0.012334205 force_seconds=5.513060121
+=== timed run split=32x1 rep=2
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.561487152 loop_seconds=5.063759898 seconds_per_step=0.506375990 interactions_per_second=1.974797e+10 force_seconds=5.545689042 communication_seconds=0.013562631 integration_seconds=0.000226911
+wait_diag rank=0 steps=10 wait_seconds=0.018962678 collective_seconds=0.013539287 force_seconds=5.527066941
+wait_diag rank=1 steps=10 wait_seconds=0.069939846 collective_seconds=0.013442607 force_seconds=5.470391696
+wait_diag rank=2 steps=10 wait_seconds=0.056843071 collective_seconds=0.013562631 force_seconds=5.485120490
+wait_diag rank=3 steps=10 wait_seconds=0.059799570 collective_seconds=0.013510228 force_seconds=5.482064373
+wait_diag rank=4 steps=10 wait_seconds=0.040564344 collective_seconds=0.013502486 force_seconds=5.503251771
+wait_diag rank=5 steps=10 wait_seconds=0.068086341 collective_seconds=0.013417201 force_seconds=5.472911037
+wait_diag rank=6 steps=10 wait_seconds=0.050093180 collective_seconds=0.013292021 force_seconds=5.493573297
+wait_diag rank=7 steps=10 wait_seconds=0.055502951 collective_seconds=0.013274035 force_seconds=5.487229211
+wait_diag rank=8 steps=10 wait_seconds=0.052829748 collective_seconds=0.012920652 force_seconds=5.490251430
+wait_diag rank=9 steps=10 wait_seconds=0.063610587 collective_seconds=0.012860037 force_seconds=5.478551605
+wait_diag rank=10 steps=10 wait_seconds=0.055950562 collective_seconds=0.012846161 force_seconds=5.487634473
+wait_diag rank=11 steps=10 wait_seconds=0.059864989 collective_seconds=0.012775935 force_seconds=5.483592792
+wait_diag rank=12 steps=10 wait_seconds=0.066854128 collective_seconds=0.012678443 force_seconds=5.475195422
+wait_diag rank=13 steps=10 wait_seconds=0.050999350 collective_seconds=0.012639208 force_seconds=5.492222440
+wait_diag rank=14 steps=10 wait_seconds=0.043170562 collective_seconds=0.012540061 force_seconds=5.500572831
+wait_diag rank=15 steps=10 wait_seconds=0.052168504 collective_seconds=0.012415632 force_seconds=5.491834181
+wait_diag rank=16 steps=10 wait_seconds=0.026421638 collective_seconds=0.013347768 force_seconds=5.520445426
+wait_diag rank=17 steps=10 wait_seconds=0.055789703 collective_seconds=0.013249614 force_seconds=5.486668439
+wait_diag rank=18 steps=10 wait_seconds=0.058103203 collective_seconds=0.013269400 force_seconds=5.484554970
+wait_diag rank=19 steps=10 wait_seconds=0.002025438 collective_seconds=0.013220829 force_seconds=5.545689042
+wait_diag rank=20 steps=10 wait_seconds=0.070357173 collective_seconds=0.013276161 force_seconds=5.470794049
+wait_diag rank=21 steps=10 wait_seconds=0.008325010 collective_seconds=0.013230294 force_seconds=5.539788255
+wait_diag rank=22 steps=10 wait_seconds=0.011134062 collective_seconds=0.013294567 force_seconds=5.536762415
+wait_diag rank=23 steps=10 wait_seconds=0.072038284 collective_seconds=0.013306286 force_seconds=5.469498964
+wait_diag rank=24 steps=10 wait_seconds=0.061684953 collective_seconds=0.013298353 force_seconds=5.482861342
+wait_diag rank=25 steps=10 wait_seconds=0.036067533 collective_seconds=0.013167532 force_seconds=5.508985270
+wait_diag rank=26 steps=10 wait_seconds=0.042457919 collective_seconds=0.013129836 force_seconds=5.502269780
+wait_diag rank=27 steps=10 wait_seconds=0.101440698 collective_seconds=0.012996309 force_seconds=5.437638696
+wait_diag rank=28 steps=10 wait_seconds=0.097507164 collective_seconds=0.012938494 force_seconds=5.442082722
+wait_diag rank=29 steps=10 wait_seconds=0.089890904 collective_seconds=0.012781617 force_seconds=5.449933505
+wait_diag rank=30 steps=10 wait_seconds=0.070280009 collective_seconds=0.012754849 force_seconds=5.471779635
+wait_diag rank=31 steps=10 wait_seconds=0.077009375 collective_seconds=0.012690660 force_seconds=5.464990923
+=== timed run split=32x1 rep=3
+backend=hybrid_simd_waitdiag n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=45052 git_commit=serial-baseline-v1-91-g2bfbb0cd6811 compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp -fno-math-errno" elapsed_seconds=5.505734482 loop_seconds=5.008484679 seconds_per_step=0.500848468 interactions_per_second=1.996592e+10 force_seconds=5.490202815 communication_seconds=0.012806256 integration_seconds=0.000234165
+wait_diag rank=0 steps=10 wait_seconds=0.047010937 collective_seconds=0.012759693 force_seconds=5.440982965
+wait_diag rank=1 steps=10 wait_seconds=0.037753962 collective_seconds=0.012802380 force_seconds=5.450601828
+wait_diag rank=2 steps=10 wait_seconds=0.034812363 collective_seconds=0.012806256 force_seconds=5.454633299
+wait_diag rank=3 steps=10 wait_seconds=0.012108453 collective_seconds=0.012784275 force_seconds=5.479190968
+wait_diag rank=4 steps=10 wait_seconds=0.002318428 collective_seconds=0.012649582 force_seconds=5.490202815
+wait_diag rank=5 steps=10 wait_seconds=0.016980140 collective_seconds=0.012610139 force_seconds=5.475434034
+wait_diag rank=6 steps=10 wait_seconds=0.003457167 collective_seconds=0.012555513 force_seconds=5.489397452
+wait_diag rank=7 steps=10 wait_seconds=0.015671180 collective_seconds=0.012491848 force_seconds=5.476417899
+wait_diag rank=8 steps=10 wait_seconds=0.011330241 collective_seconds=0.012433828 force_seconds=5.480477537
+wait_diag rank=9 steps=10 wait_seconds=0.036530921 collective_seconds=0.012358505 force_seconds=5.453453264
+wait_diag rank=10 steps=10 wait_seconds=0.007493329 collective_seconds=0.012253290 force_seconds=5.485765862
+wait_diag rank=11 steps=10 wait_seconds=0.014156432 collective_seconds=0.012278054 force_seconds=5.478387301
+wait_diag rank=12 steps=10 wait_seconds=0.013258995 collective_seconds=0.012186890 force_seconds=5.479296574
+wait_diag rank=13 steps=10 wait_seconds=0.018598121 collective_seconds=0.012141548 force_seconds=5.473101097
+wait_diag rank=14 steps=10 wait_seconds=0.031878662 collective_seconds=0.012032939 force_seconds=5.458822398
+wait_diag rank=15 steps=10 wait_seconds=0.010186810 collective_seconds=0.012019070 force_seconds=5.481794615
+wait_diag rank=16 steps=10 wait_seconds=0.043957095 collective_seconds=0.012419470 force_seconds=5.445118754
+wait_diag rank=17 steps=10 wait_seconds=0.041970029 collective_seconds=0.012483797 force_seconds=5.446401828
+wait_diag rank=18 steps=10 wait_seconds=0.051824051 collective_seconds=0.012486010 force_seconds=5.436120375
+wait_diag rank=19 steps=10 wait_seconds=0.041017271 collective_seconds=0.012443655 force_seconds=5.447898236
+wait_diag rank=20 steps=10 wait_seconds=0.049882593 collective_seconds=0.012373923 force_seconds=5.438319444
+wait_diag rank=21 steps=10 wait_seconds=0.044283055 collective_seconds=0.012250863 force_seconds=5.444384139
+wait_diag rank=22 steps=10 wait_seconds=0.050717597 collective_seconds=0.012131035 force_seconds=5.437743984
+wait_diag rank=23 steps=10 wait_seconds=0.045118771 collective_seconds=0.012196131 force_seconds=5.443673470
+wait_diag rank=24 steps=10 wait_seconds=0.066748132 collective_seconds=0.012217450 force_seconds=5.419959622
+wait_diag rank=25 steps=10 wait_seconds=0.070348088 collective_seconds=0.012143280 force_seconds=5.415951431
+wait_diag rank=26 steps=10 wait_seconds=0.071354694 collective_seconds=0.012001425 force_seconds=5.415466644
+wait_diag rank=27 steps=10 wait_seconds=0.064221861 collective_seconds=0.012038519 force_seconds=5.422611455
+wait_diag rank=28 steps=10 wait_seconds=0.066351405 collective_seconds=0.012047191 force_seconds=5.420200466
+wait_diag rank=29 steps=10 wait_seconds=0.070835998 collective_seconds=0.011984620 force_seconds=5.415622383
+wait_diag rank=30 steps=10 wait_seconds=0.071521312 collective_seconds=0.011831992 force_seconds=5.414588306
+wait_diag rank=31 steps=10 wait_seconds=0.063410561 collective_seconds=0.011858784 force_seconds=5.423577922
+JobID           JobName    Elapsed   TotalCPU  AllocCPUS     MaxRSS        NodeList      State 
+------------ ---------- ---------- ---------- ---------- ---------- --------------- ---------- 
+45052        nbody-hyb+   00:02:26  57:19.400         64            fortran,haskell    RUNNING 
+45052.batch       batch   00:02:26   00:00:00         32                    fortran    RUNNING 
+45052.0      nbody_hyb+   00:00:36  11:07.590         64     20512K fortran,haskell  COMPLETED 
+45052.1      nbody_hyb+   00:00:07  03:01.018         64     13920K fortran,haskell  COMPLETED 
+45052.2      nbody_hyb+   00:00:07  02:59.906         64     13056K fortran,haskell  COMPLETED 
+45052.3      nbody_hyb+   00:00:07  03:00.804         64     12704K fortran,haskell  COMPLETED 
+45052.4      nbody_hyb+   00:00:07  03:01.856         64     13792K fortran,haskell  COMPLETED 
+45052.5      nbody_hyb+   00:00:07  03:01.123         64     13224K fortran,haskell  COMPLETED 
+45052.6      nbody_hyb+   00:00:06  03:02.402         64     14180K fortran,haskell  COMPLETED 
+45052.7      nbody_hyb+   00:00:07  03:02.791         64     12840K fortran,haskell  COMPLETED 
+45052.8      nbody_hyb+   00:00:07  03:02.012         64     14328K fortran,haskell  COMPLETED 
+45052.9      nbody_hyb+   00:00:07  03:02.447         64     13624K fortran,haskell  COMPLETED 
+45052.10     nbody_hyb+   00:00:07  03:05.810         64     13236K fortran,haskell  COMPLETED 
+45052.11     nbody_hyb+   00:00:07  03:06.008         64     13416K fortran,haskell  COMPLETED 
+45052.12     nbody_hyb+   00:00:07  03:06.148         64     14144K fortran,haskell  COMPLETED 
+45052.13     nbody_hyb+   00:00:07  03:13.924         64     13408K fortran,haskell  COMPLETED 
+45052.14     nbody_hyb+   00:00:07  03:13.627         64     16652K fortran,haskell  COMPLETED 
+45052.15     nbody_hyb+   00:00:07  03:11.926         64     12904K fortran,haskell  COMPLETED 

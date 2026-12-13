@@ -304,17 +304,17 @@ int main(int argc, char **argv)
     /* Collective calls: every rank must take part, outside the timers. */
     double *rank_diag = NULL;
     if (wait_diag) {
-        /* Per-rank barrier and exchange totals, before the max-reduction
-         * overwrites rank 0's times. */
-        double mine[2] = {wait_seconds, times[T_COMM]};
+        /* Per-rank barrier, exchange and force totals, before the
+         * max-reduction overwrites rank 0's times. */
+        double mine[3] = {wait_seconds, times[T_COMM], times[T_FORCE]};
         if (rank == 0) {
-            rank_diag = malloc(2 * (size_t)ranks * sizeof *rank_diag);
+            rank_diag = malloc(3 * (size_t)ranks * sizeof *rank_diag);
             if (rank_diag == NULL) {
                 fprintf(stderr, "rank 0: failed to allocate diagnostics\n");
                 MPI_Abort(comm, EXIT_FAILURE);
             }
         }
-        MPI_Gather(mine, 2, MPI_DOUBLE, rank_diag, 2, MPI_DOUBLE, 0, comm);
+        MPI_Gather(mine, 3, MPI_DOUBLE, rank_diag, 3, MPI_DOUBLE, 0, comm);
     }
     reduce_max_timings(times, T_COUNT, rank, comm);
     const int nodes = count_nodes(comm);
@@ -355,9 +355,9 @@ int main(int argc, char **argv)
              * lines, so logs_to_csv.py skips them. */
             for (int r = 0; r < ranks; ++r) {
                 printf("wait_diag rank=%d steps=%d wait_seconds=%.9f "
-                       "collective_seconds=%.9f\n",
-                       r, config.steps, rank_diag[2 * r],
-                       rank_diag[2 * r + 1]);
+                       "collective_seconds=%.9f force_seconds=%.9f\n",
+                       r, config.steps, rank_diag[3 * r],
+                       rank_diag[3 * r + 1], rank_diag[3 * r + 2]);
             }
         }
 
