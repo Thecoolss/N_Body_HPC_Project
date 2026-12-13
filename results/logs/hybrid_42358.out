@@ -1,0 +1,253 @@
+=== job metadata ===
+date=2026-12-04T16:24:08+01:00
+host=fortran
+slurm_job_id=42358
+slurm_job_name=nbody-hybrid
+slurm_partition=cpu
+slurm_nodelist=fortran,haskell
+slurm_ntasks=32
+slurm_cpus_per_task=1
+omp_num_threads=unset
+omp_proc_bind=close
+omp_places=cores
+git_head=9814f98f253cf30021e0e8b12eae232e383d6a11
+git_worktree=clean
+cc=cc (GCC) 12.3.0
+--- modules
+
+Currently Loaded Modules:
+  1) GCCcore/12.3.0                     8) libevent/2.1.12-GCCcore-12.3.0
+  2) GCC/12.3.0                         9) UCX/1.14.1-GCCcore-12.3.0
+  3) numactl/2.0.16-GCCcore-12.3.0     10) libfabric/1.18.0-GCCcore-12.3.0
+  4) libxml2/2.11.4-GCCcore-12.3.0     11) PMIx/4.2.4-GCCcore-12.3.0
+  5) libpciaccess/0.17-GCCcore-12.3.0  12) UCC/1.2.0-GCCcore-12.3.0
+  6) hwloc/2.9.1-GCCcore-12.3.0        13) OpenMPI/4.1.5-GCC-12.3.0
+  7) OpenSSL/1.1
+
+ 
+
+--- cpu
+CPU(s):                                  512
+Model name:                              AMD EPYC 9755 128-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      128
+Socket(s):                               2
+CPU(s) scaling MHz:                      64%
+NUMA node(s):                            2
+--- gpu
+No devices were found
+=== end metadata ===
+mpi_version=mpirun (Open MPI) 4.1.5
+mpi_plugin=pmix nodes=2 cores=32 splits_list=2x16 4x8 8x4 16x2 32x1
+mpi_tcp_networks=10.205.20.0/24
+mpi_pml=ob1 mpi_btl=self,vader,tcp
+nbody_exchange=three nbody_wait_diag=0
+command=./build/nbody_hybrid --n 100000 --steps 10 --dt 0.001 --eps 0.01 --seed 42
+=== check run split=32x1
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.4
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.6
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.7
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.9
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.10
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.11
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.12
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.13
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.0
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.1
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.2
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.3
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.5
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.8
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.14
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+A system call failed during shared memory initialization that should
+not have.  It is likely that your MPI job will now either abort or
+experience performance degradation.
+
+  Local host:  fortran
+  System call: unlink(2) /dev/shm/vader_segment.fortran.1000200.e8080761.15
+  Error:       No such file or directory (errno 2)
+--------------------------------------------------------------------------
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=12.738969365 loop_seconds=11.588417574 seconds_per_step=1.158841757 interactions_per_second=8.629220e+09 force_seconds=12.715920079 communication_seconds=1.940199127 integration_seconds=0.000458356 initial_energy=-0.47055129572309962 final_energy=-0.47055129572013732 energy_change=2.9622970743048427e-12 relative_energy_change=-6.2953754483932707e-12 initial_momentum_x=0 initial_momentum_y=0 initial_momentum_z=0 momentum_x=-6.0053932856809224e-20 momentum_y=-2.4894827715395921e-20 momentum_z=-1.7966362904651761e-20
+=== timed run split=2x16 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=14.520759927 loop_seconds=13.350143621 seconds_per_step=1.335014362 interactions_per_second=7.490481e+09 force_seconds=13.603697587 communication_seconds=3.190543037 integration_seconds=0.008049951
+=== timed run split=2x16 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=14.931964408 loop_seconds=13.775592831 seconds_per_step=1.377559283 interactions_per_second=7.259143e+09 force_seconds=13.547974360 communication_seconds=3.350653241 integration_seconds=0.009458540
+=== timed run split=2x16 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (16 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=2 omp_threads=16 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=14.746489061 loop_seconds=13.593720332 seconds_per_step=1.359372033 interactions_per_second=7.356264e+09 force_seconds=13.694647671 communication_seconds=3.330853589 integration_seconds=0.007324163
+=== timed run split=4x8 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.759798473 loop_seconds=12.596927137 seconds_per_step=1.259692714 interactions_per_second=7.938365e+09 force_seconds=13.672370142 communication_seconds=2.727765597 integration_seconds=0.003776170
+=== timed run split=4x8 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.668250151 loop_seconds=12.511961982 seconds_per_step=1.251196198 interactions_per_second=7.992272e+09 force_seconds=13.595987031 communication_seconds=2.370374081 integration_seconds=0.003899169
+=== timed run split=4x8 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=4 omp_threads=8 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.664270748 loop_seconds=12.510076209 seconds_per_step=1.251007621 interactions_per_second=7.993476e+09 force_seconds=13.530615928 communication_seconds=2.657548223 integration_seconds=0.004599245
+=== timed run split=8x4 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.690690961 loop_seconds=12.541876690 seconds_per_step=1.254187669 interactions_per_second=7.973209e+09 force_seconds=13.614124998 communication_seconds=2.739548063 integration_seconds=0.002027141
+=== timed run split=8x4 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.481402644 loop_seconds=12.341631060 seconds_per_step=1.234163106 interactions_per_second=8.102576e+09 force_seconds=13.414850688 communication_seconds=2.602883719 integration_seconds=0.003062745
+=== timed run split=8x4 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=8 omp_threads=4 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.555190337 loop_seconds=12.414018959 seconds_per_step=1.241401896 interactions_per_second=8.055328e+09 force_seconds=13.467660821 communication_seconds=2.556100402 integration_seconds=0.001719019
+=== timed run split=16x2 rep=1
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.519725946 loop_seconds=12.381140824 seconds_per_step=1.238114082 interactions_per_second=8.076719e+09 force_seconds=13.409733529 communication_seconds=2.393544475 integration_seconds=0.000825118
+=== timed run split=16x2 rep=2
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.475289724 loop_seconds=12.342996537 seconds_per_step=1.234299654 interactions_per_second=8.101679e+09 force_seconds=13.291355105 communication_seconds=2.538185189 integration_seconds=0.000851158
+=== timed run split=16x2 rep=3
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=16 omp_threads=2 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=13.421193178 loop_seconds=12.299964362 seconds_per_step=1.229996436 interactions_per_second=8.130024e+09 force_seconds=13.304184646 communication_seconds=2.481223724 integration_seconds=0.000766384
+=== timed run split=32x1 rep=1
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=12.438635913 loop_seconds=11.350216237 seconds_per_step=1.135021624 interactions_per_second=8.810317e+09 force_seconds=12.409432002 communication_seconds=1.608117060 integration_seconds=0.000350224
+=== timed run split=32x1 rep=2
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=12.494115553 loop_seconds=11.359859374 seconds_per_step=1.135985937 interactions_per_second=8.802838e+09 force_seconds=12.473095232 communication_seconds=1.691544468 integration_seconds=0.000424377
+=== timed run split=32x1 rep=3
+backend=hybrid n=100000 steps=10 G=1 dt=0.001 epsilon=0.01 seed=42 mpi_ranks=32 omp_threads=1 nodes=2 gpu_model="none" host=fortran slurm_job_id=42358 git_commit=9814f98f253c compiler=mpicc compiler_version="12.3.0" build_flags="-std=c11 -O2 -Wall -Wextra -Wpedantic -Wshadow -Wstrict-prototypes -Werror -fopenmp" elapsed_seconds=12.569507957 loop_seconds=11.468247892 seconds_per_step=1.146824789 interactions_per_second=8.719641e+09 force_seconds=12.548197951 communication_seconds=1.743027938 integration_seconds=0.000321064
+JobID           JobName    Elapsed   TotalCPU  AllocCPUS     MaxRSS        NodeList      State 
+------------ ---------- ---------- ---------- ---------- ---------- --------------- ---------- 
+42358        nbody-hyb+   00:04:39   01:56:49         64            fortran,haskell    RUNNING 
+42358.batch       batch   00:04:39   00:00:00         32                    fortran    RUNNING 
+42358.0      nbody_hyb+   00:00:47  16:08.943         64     24676K fortran,haskell  COMPLETED 
+42358.1      nbody_hyb+   00:00:16  06:32.094         64     14264K fortran,haskell  COMPLETED 
+42358.2      nbody_hyb+   00:00:16  06:38.050         64     14036K fortran,haskell  COMPLETED 
+42358.3      nbody_hyb+   00:00:16  06:35.690         64     13884K fortran,haskell  COMPLETED 
+42358.4      nbody_hyb+   00:00:15  06:35.526         64     13124K fortran,haskell  COMPLETED 
+42358.5      nbody_hyb+   00:00:14  06:32.042         64     14120K fortran,haskell  COMPLETED 
+42358.6      nbody_hyb+   00:00:15  06:31.313         64        16M fortran,haskell  COMPLETED 
+42358.7      nbody_hyb+   00:00:16  06:40.023         64     13152K fortran,haskell  COMPLETED 
+42358.8      nbody_hyb+   00:00:14  06:33.863         64     14260K fortran,haskell  COMPLETED 
+42358.9      nbody_hyb+   00:00:15  06:38.109         64     20504K fortran,haskell  COMPLETED 
+42358.10     nbody_hyb+   00:00:15  06:49.908         64     14068K fortran,haskell  COMPLETED 
+42358.11     nbody_hyb+   00:00:15  06:48.133         64     16144K fortran,haskell  COMPLETED 
+42358.12     nbody_hyb+   00:00:15  06:46.253         64     13788K fortran,haskell  COMPLETED 
+42358.13     nbody_hyb+   00:00:14  06:56.991         64     24636K fortran,haskell  COMPLETED 
+42358.14     nbody_hyb+   00:00:15  07:00.980         64     14156K fortran,haskell  COMPLETED 
+42358.15     nbody_hyb+   00:00:15  07:01.098         64     24644K fortran,haskell  COMPLETED 
